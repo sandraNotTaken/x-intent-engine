@@ -9,6 +9,7 @@ export default function Home() {
   const [gasPrice, setGasPrice] = useState("4.2");
   const [rsi, setRsi] = useState("38");
   const [okbPrice, setOkbPrice] = useState("47.20");
+  const [walletAddress, setWalletAddress] = useState<string | null>(null);
 
   // Fluctuating metric simulator in header for hackathon presentation feel
   useEffect(() => {
@@ -19,6 +20,51 @@ export default function Home() {
     }, 4000);
     return () => clearInterval(interval);
   }, []);
+
+  // Check if wallet is already connected on page load
+  useEffect(() => {
+    const checkConnection = async () => {
+      if (typeof window !== "undefined") {
+        const ethereum = (window as unknown as { ethereum?: { request: (args: { method: string }) => Promise<string[]> } }).ethereum;
+        if (ethereum) {
+          try {
+            const accounts = await ethereum.request({ method: "eth_accounts" });
+            if (accounts.length > 0) {
+              setWalletAddress(accounts[0]);
+            }
+          } catch (error) {
+            console.error("Error checking wallet connection:", error);
+          }
+        }
+      }
+    };
+    checkConnection();
+  }, []);
+
+  // Injected Web3 connection trigger (OKX Wallet / MetaMask / Rabby / etc.)
+  const connectWallet = async () => {
+    if (typeof window !== "undefined") {
+      const ethereum = (window as unknown as { ethereum?: { request: (args: { method: string }) => Promise<string[]> } }).ethereum;
+      if (ethereum) {
+        try {
+          const accounts = await ethereum.request({
+            method: "eth_requestAccounts",
+          });
+          if (accounts.length > 0) {
+            setWalletAddress(accounts[0]);
+          }
+        } catch (error) {
+          console.error("Error connecting wallet:", error);
+        }
+      } else {
+        alert("No Ethereum provider found. Please install OKX Wallet or MetaMask!");
+      }
+    }
+  };
+
+  const disconnectWallet = () => {
+    setWalletAddress(null);
+  };
 
   return (
     <main className="min-h-screen bg-slate-950 text-white selection:bg-indigo-500 selection:text-white relative overflow-hidden">
@@ -70,10 +116,24 @@ export default function Home() {
               X Layer Testnet
             </div>
 
-            <button className="flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all shadow-md shadow-indigo-500/10 active:scale-[0.98] hover:shadow-indigo-500/20">
-              <Wallet className="w-4 h-4" />
-              Connect Wallet
-            </button>
+            {/* Conditional Wallet Connection Button */}
+            {walletAddress ? (
+              <button 
+                onClick={disconnectWallet}
+                className="flex items-center gap-2 bg-slate-900 border border-slate-800 text-sm font-semibold text-slate-300 hover:text-white px-5 py-2.5 rounded-xl transition-all shadow-md hover:bg-slate-800 active:scale-[0.98] font-mono"
+              >
+                <Wallet className="w-4 h-4 text-indigo-400" />
+                {walletAddress.substring(0, 6)}...{walletAddress.substring(walletAddress.length - 4)}
+              </button>
+            ) : (
+              <button 
+                onClick={connectWallet}
+                className="flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-sm font-semibold text-white px-5 py-2.5 rounded-xl transition-all shadow-md shadow-indigo-500/10 active:scale-[0.98] hover:shadow-indigo-500/20"
+              >
+                <Wallet className="w-4 h-4" />
+                Connect Wallet
+              </button>
+            )}
           </div>
         </div>
       </header>
