@@ -18,6 +18,9 @@ contract IntentVault is Ownable {
     address public executor;
     address public dexRouter;
 
+    // Security Whitelist Mapping to prevent malicious token draining
+    mapping(address => bool) public tokenWhitelist;
+
     event SwapExecuted(
         address indexed tokenIn,
         address indexed tokenOut,
@@ -28,6 +31,7 @@ contract IntentVault is Ownable {
     event Withdraw(address indexed token, address indexed to, uint amount);
     event ExecutorUpdated(address indexed oldExecutor, address indexed newExecutor);
     event DexRouterUpdated(address indexed oldRouter, address indexed newRouter);
+    event TokenWhitelisted(address indexed token, bool status);
 
     modifier onlyExecutor() {
         require(msg.sender == executor, "IntentVault: caller is not the executor");
@@ -39,6 +43,10 @@ contract IntentVault is Ownable {
         require(_dexRouter != address(0), "IntentVault: dexRouter is zero address");
         executor = _executor;
         dexRouter = _dexRouter;
+
+        // Auto-whitelist standard mock tokens for demo/testing validation
+        tokenWhitelist[0x1111111111111111111111111111111111111111] = true; // USDT
+        tokenWhitelist[0x2222222222222222222222222222222222222222] = true; // OKB
     }
 
     function setExecutor(address _executor) external onlyOwner {
@@ -53,6 +61,13 @@ contract IntentVault is Ownable {
         dexRouter = _dexRouter;
     }
 
+    // Owner management of whitelisted tokens
+    function setTokenWhitelist(address token, bool status) external onlyOwner {
+        require(token != address(0), "IntentVault: token is zero address");
+        tokenWhitelist[token] = status;
+        emit TokenWhitelisted(token, status);
+    }
+
     function executeSwap(
         address tokenIn,
         address tokenOut,
@@ -64,6 +79,10 @@ contract IntentVault is Ownable {
         require(path.length >= 2, "IntentVault: invalid swap path");
         require(path[0] == tokenIn, "IntentVault: path must start with tokenIn");
         require(path[path.length - 1] == tokenOut, "IntentVault: path must end with tokenOut");
+        
+        // Security Mitigations check
+        require(tokenWhitelist[tokenIn], "IntentVault: tokenIn is not whitelisted");
+        require(tokenWhitelist[tokenOut], "IntentVault: tokenOut is not whitelisted");
 
         // Approve DEX router to spend tokenIn
         IERC20(tokenIn).approve(dexRouter, amountIn);

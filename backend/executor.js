@@ -30,6 +30,28 @@ async function triggerOnchainSwap(vaultAddress, tokenIn, tokenOut, amountIn, min
   console.log(`- Amount In: ${amountIn.toString()}`);
   console.log(`- Min Amount Out: ${minAmountOut.toString()}`);
 
+  // Calculate expected output amount with a mock price and a 1% slippage cap
+  let calculatedMinAmountOut = BigInt(minAmountOut);
+  if (calculatedMinAmountOut === 0n) {
+    const rate = 47n; // 1 OKB = 47 USDT mock price rate
+    let expectedOut = amountIn;
+    
+    const tokenInLower = tokenIn.toLowerCase();
+    const tokenOutLower = tokenOut.toLowerCase();
+    
+    if (tokenInLower.includes("1111") && tokenOutLower.includes("2222")) {
+      // USDT -> OKB
+      expectedOut = amountIn / rate;
+    } else if (tokenInLower.includes("2222") && tokenOutLower.includes("1111")) {
+      // OKB -> USDT
+      expectedOut = amountIn * rate;
+    }
+    
+    // 99% of expected output (1% max slippage allowed)
+    calculatedMinAmountOut = (expectedOut * 99n) / 100n;
+    console.log(`[Executor] Slippage Protection Applied: Expected out: ${expectedOut.toString()}, Min accepted: ${calculatedMinAmountOut.toString()}`);
+  }
+
   if (!wallet) {
     console.warn("[Executor] Mock Mode: No EXECUTOR_PRIVATE_KEY provided. Skipping real on-chain transaction execution.");
     return {
@@ -48,7 +70,7 @@ async function triggerOnchainSwap(vaultAddress, tokenIn, tokenOut, amountIn, min
       tokenIn,
       tokenOut,
       amountIn,
-      minAmountOut,
+      calculatedMinAmountOut,
       path,
       deadline
     );
