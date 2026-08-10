@@ -51,11 +51,11 @@ export default function StrategyForm() {
 
   return (
     <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden group">
-      {/* Top decorative gradient line */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 opacity-80" />
+      {/* Top decorative solid border line */}
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-slate-800" />
       
       <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-gradient-to-tr from-indigo-500/10 to-purple-500/10 text-indigo-400 rounded-2xl border border-indigo-500/20 shadow-inner">
+        <div className="p-3 bg-slate-900 border border-slate-800 text-indigo-400 rounded-2xl shadow-inner">
           <Cpu className="w-6 h-6 animate-pulse text-indigo-400" />
         </div>
         <div>
@@ -126,7 +126,7 @@ export default function StrategyForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full relative overflow-hidden bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-600 hover:opacity-95 text-white font-bold py-4 rounded-2xl transition-all duration-300 shadow-xl shadow-indigo-500/10 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none hover:shadow-indigo-500/20 hover:scale-[1.01]"
+          className="w-full relative overflow-hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl transition-all duration-300 shadow-xl shadow-indigo-600/10 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none hover:shadow-indigo-600/20 hover:scale-[1.01]"
         >
           {status === "loading" ? (
             <span className="flex items-center justify-center gap-2">

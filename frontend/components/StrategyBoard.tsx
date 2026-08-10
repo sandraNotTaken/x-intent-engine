@@ -38,7 +38,7 @@ export default function StrategyBoard() {
 
   return (
     <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-indigo-500/10 to-purple-500/10" />
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-slate-850" />
       
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2 font-mono">
