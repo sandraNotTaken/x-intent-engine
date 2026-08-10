@@ -1,0 +1,66 @@
+const { ethers } = require("ethers");
+require("dotenv").config();
+
+const rpcUrl = process.env.XLAYER_RPC_URL || "https://testrpc.xlayer.tech";
+const privateKey = process.env.EXECUTOR_PRIVATE_KEY;
+
+let provider;
+let wallet;
+
+if (privateKey) {
+  try {
+    provider = new ethers.JsonRpcProvider(rpcUrl);
+    wallet = new ethers.Wallet(privateKey, provider);
+  } catch (error) {
+    console.error("Failed to initialize Ethers provider or wallet:", error);
+  }
+} else {
+  console.warn("EXECUTOR_PRIVATE_KEY is not set. Transactions will be logged but not sent.");
+}
+
+const vaultAbi = [
+  "function executeSwap(address tokenIn, address tokenOut, uint256 amountIn, uint256 amountOutMin, address[] path, uint256 deadline) external returns (uint256[] memory)"
+];
+
+async function triggerOnchainSwap(vaultAddress, tokenIn, tokenOut, amountIn, minAmountOut) {
+  console.log(`[Executor] Initiating on-chain swap...`);
+  console.log(`- Vault Address: ${vaultAddress}`);
+  console.log(`- Token In: ${tokenIn}`);
+  console.log(`- Token Out: ${tokenOut}`);
+  console.log(`- Amount In: ${amountIn.toString()}`);
+  console.log(`- Min Amount Out: ${minAmountOut.toString()}`);
+
+  if (!wallet) {
+    console.warn("[Executor] Mock Mode: No EXECUTOR_PRIVATE_KEY provided. Skipping real on-chain transaction execution.");
+    return {
+      hash: "0xmocktransactionhash1234567890abcdef1234567890abcdef1234567890abcdef",
+      blockNumber: 999999
+    };
+  }
+
+  try {
+    const vaultContract = new ethers.Contract(vaultAddress, vaultAbi, wallet);
+    const path = [tokenIn, tokenOut];
+    const deadline = Math.floor(Date.now() / 1000) + 60 * 10; // 10 minutes from now
+
+    console.log(`[Executor] Sending executeSwap transaction to X Layer Testnet...`);
+    const tx = await vaultContract.executeSwap(
+      tokenIn,
+      tokenOut,
+      amountIn,
+      minAmountOut,
+      path,
+      deadline
+    );
+    
+    console.log(`[Executor] Transaction sent! Hash: ${tx.hash}`);
+    const receipt = await tx.wait();
+    console.log(`[Executor] Transaction confirmed in block ${receipt.blockNumber}!`);
+    return receipt;
+  } catch (error) {
+    console.error("[Executor] Transaction execution failed:", error);
+    throw error;
+  }
+}
+
+module.exports = { triggerOnchainSwap };
