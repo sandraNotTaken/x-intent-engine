@@ -11,7 +11,27 @@ app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
 
 const activeIntents = [];
+const intentsStore = []; // Persistent memory for UI list
 const sseClients = [];
+
+// Simulated real-time X Layer Gas station statistics
+let currentGasMetrics = {
+  instant: 4.8,
+  fast: 4.2,
+  standard: 3.5,
+  status: "Optimal"
+};
+
+// Periodic gas updater
+const gasInterval = setInterval(() => {
+  const base = parseFloat((3.0 + Math.random() * 2.5).toFixed(1));
+  currentGasMetrics = {
+    instant: parseFloat((base + 0.8).toFixed(1)),
+    fast: parseFloat((base + 0.3).toFixed(1)),
+    standard: base,
+    status: base > 5 ? "High" : base > 4 ? "Normal" : "Optimal"
+  };
+}, 5000);
 
 function addLog(message, type = "info") {
   const logEntry = {
@@ -36,7 +56,9 @@ app.get("/", (req, res) => {
     endpoints: {
       health: "/health",
       logsStream: "/api/stream-logs",
-      registerIntent: "/api/intents [POST]"
+      registerIntent: "/api/intents [POST]",
+      fetchIntents: "/api/intents [GET]",
+      gasMetrics: "/api/gas-metrics [GET]"
     },
     activeIntentsCount: activeIntents.length
   });
@@ -72,6 +94,16 @@ app.get("/api/stream-logs", (req, res) => {
   });
 });
 
+// Fetch all registered intents
+app.get("/api/intents", (req, res) => {
+  res.json(intentsStore);
+});
+
+// Fetch current Gas Metrics
+app.get("/api/gas-metrics", (req, res) => {
+  res.json(currentGasMetrics);
+});
+
 // Register New Intent Route
 app.post("/api/intents", (req, res) => {
   const { userPolicy, vaultAddress, tokenIn, tokenOut, amountIn } = req.body;
@@ -86,10 +118,14 @@ app.post("/api/intents", (req, res) => {
     tokenIn,
     tokenOut,
     amountIn,
-    status: "active"
+    status: "monitoring",
+    txHash: null,
+    timestamp: new Date().toLocaleTimeString("en-GB", { hour12: false })
   };
 
   activeIntents.push(newIntent);
+  intentsStore.push(newIntent);
+  
   addLog(`New strategy deployed: "${userPolicy}"`, "system");
   addLog(`Vault Address: ${vaultAddress}, Deposited Amount: ${amountIn} OKB`, "info");
 
@@ -106,10 +142,10 @@ const POLL_INTERVAL = 30000; // 30 seconds
 async function pollAndExecute() {
   addLog("Polling X Layer gas metrics...", "info");
   
-  // Simulate fetching market metrics
+  // Use current metrics from gas station
   const currentMetrics = {
-    gasPriceGwei: parseFloat((3.5 + Math.random() * 2).toFixed(1)), // Simulated gas price
-    rsi: Math.floor(35 + Math.random() * 10)                         // Simulated RSI
+    gasPriceGwei: currentGasMetrics.standard,
+    rsi: Math.floor(33 + Math.random() * 12) // Simulated RSI
   };
 
   addLog(`Fetched metrics: Gas = ${currentMetrics.gasPriceGwei} gwei, RSI = ${currentMetrics.rsi}`, "info");
@@ -122,7 +158,7 @@ async function pollAndExecute() {
   // Iterate over active intents
   for (let i = activeIntents.length - 1; i >= 0; i--) {
     const intent = activeIntents[i];
-    if (intent.status !== "active") continue;
+    if (intent.status !== "monitoring") continue;
 
     addLog(`Evaluating user strategy via Gemini 1.5 Flash...`, "system");
     addLog(`Strategy policy: "${intent.userPolicy}"`, "system");
@@ -145,6 +181,8 @@ async function pollAndExecute() {
 
         addLog(`Tx Confirmed! Hash: ${receipt.hash.substring(0, 10)}...${receipt.hash.substring(58)}`, "success");
         intent.status = "executed";
+        intent.txHash = receipt.hash;
+        
         activeIntents.splice(i, 1); // remove from active monitoring queue
       } else {
         addLog("Strategy condition not satisfied. Keeping in monitoring list.", "info");
@@ -159,6 +197,7 @@ async function pollAndExecute() {
 pollAndExecute().then(() => {
   if (process.env.TEST_MODE === "true") {
     console.log("TEST_MODE is true. Exiting cleanly after first run.");
+    clearInterval(gasInterval);
     server.close();
     process.exit(0);
   }
@@ -168,6 +207,7 @@ const intervalId = setInterval(pollAndExecute, POLL_INTERVAL);
 // Graceful shutdown helper
 process.on("SIGINT", () => {
   console.log("Shutting down polling loop...");
+  clearInterval(gasInterval);
   clearInterval(intervalId);
   server.close();
   process.exit(0);
@@ -175,6 +215,7 @@ process.on("SIGINT", () => {
 
 process.on("SIGTERM", () => {
   console.log("Shutting down polling loop...");
+  clearInterval(gasInterval);
   clearInterval(intervalId);
   server.close();
   process.exit(0);

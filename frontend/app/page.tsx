@@ -3,7 +3,9 @@
 import React, { useState, useEffect } from "react";
 import StrategyForm from "../components/StrategyForm";
 import LiveTerminal from "../components/LiveTerminal";
-import { Coins, Database, ExternalLink, ShieldCheck, Wallet, ArrowUpRight, TrendingUp, Cpu } from "lucide-react";
+import GasEstimator from "../components/GasEstimator";
+import StrategyBoard from "../components/StrategyBoard";
+import { Database, Wallet, ArrowUpRight } from "lucide-react";
 
 export default function Home() {
   const [gasPrice, setGasPrice] = useState("4.2");
@@ -13,11 +15,24 @@ export default function Home() {
 
   // Fluctuating metric simulator in header for hackathon presentation feel
   useEffect(() => {
-    const interval = setInterval(() => {
-      setGasPrice((3.8 + Math.random() * 1.2).toFixed(1));
-      setRsi((34 + Math.floor(Math.random() * 8)).toString());
-      setOkbPrice((47.05 + Math.random() * 0.3).toFixed(2));
-    }, 4000);
+    const fetchLiveMetrics = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/api/gas-metrics");
+        if (res.ok) {
+          const data = await res.json();
+          setGasPrice(data.standard.toFixed(1));
+          setOkbPrice((47.05 + Math.random() * 0.3).toFixed(2));
+          setRsi((34 + Math.floor(Math.random() * 8)).toString());
+        }
+      } catch {
+        // Fallback if backend isn't started yet
+        setGasPrice((3.8 + Math.random() * 1.2).toFixed(1));
+        setRsi((34 + Math.floor(Math.random() * 8)).toString());
+      }
+    };
+
+    fetchLiveMetrics();
+    const interval = setInterval(fetchLiveMetrics, 3000);
     return () => clearInterval(interval);
   }, []);
 
@@ -152,61 +167,14 @@ export default function Home() {
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* Left Column: Form + Vault Balances */}
+          {/* Left Column: Form + Gas Station */}
           <div className="lg:col-span-5 space-y-8">
             <StrategyForm />
-
-            {/* Vault Balances */}
-            <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden group">
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-indigo-500/20 to-purple-500/20" />
-              
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2 font-mono">
-                  <ShieldCheck className="w-4 h-4 text-indigo-400" />
-                  Intent Vault Status
-                </h3>
-                <span className="text-[10px] text-indigo-400 font-mono flex items-center gap-1 hover:underline cursor-pointer">
-                  0x8a3fd...9b12
-                  <ExternalLink className="w-3 h-3 text-indigo-400" />
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-slate-950/60 border border-slate-800/60 p-4 rounded-2xl transition-all duration-300 group-hover:border-slate-800/80">
-                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">OKB Balance</div>
-                  <div className="text-2xl font-mono font-black text-white flex items-center gap-2">
-                    <Coins className="w-5 h-5 text-amber-500" />
-                    24.50
-                  </div>
-                  <div className="text-[9px] text-slate-500 mt-1.5 font-bold font-mono">~ $1,157.00 USD</div>
-                </div>
-
-                <div className="bg-slate-950/60 border border-slate-800/60 p-4 rounded-2xl transition-all duration-300 group-hover:border-slate-800/80">
-                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">USDT Balance</div>
-                  <div className="text-2xl font-mono font-black text-white flex items-center gap-2">
-                    <Coins className="w-5 h-5 text-emerald-500" />
-                    150.00
-                  </div>
-                  <div className="text-[9px] text-slate-500 mt-1.5 font-bold font-mono">~ $150.00 USD</div>
-                </div>
-              </div>
-
-              {/* Dynamic status indicators */}
-              <div className="mt-5 pt-5 border-t border-slate-800/50 flex items-center justify-between text-xs text-slate-500">
-                <span className="flex items-center gap-1.5">
-                  <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-                  Yield Utilization: 94.2%
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Cpu className="w-3.5 h-3.5 text-indigo-400 animate-spin" style={{ animationDuration: '6s' }} />
-                  Node: Synced (Block 192804)
-                </span>
-              </div>
-            </div>
+            <GasEstimator />
           </div>
 
-          {/* Right Column: Live Terminal */}
-          <div className="lg:col-span-7">
+          {/* Right Column: Live Terminal + Active Board */}
+          <div className="lg:col-span-7 space-y-8">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono">
@@ -218,6 +186,8 @@ export default function Home() {
               </div>
               <LiveTerminal />
             </div>
+
+            <StrategyBoard />
           </div>
 
         </div>
