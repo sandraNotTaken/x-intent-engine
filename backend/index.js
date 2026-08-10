@@ -27,6 +27,21 @@ function addLog(message, type = "info") {
   });
 }
 
+app.get("/", (req, res) => {
+  res.json({
+    name: "X-Intent Engine API Backend",
+    version: "1.0.0",
+    description: "Autonomous AI Intent Execution Protocol on X Layer",
+    status: "active",
+    endpoints: {
+      health: "/health",
+      logsStream: "/api/stream-logs",
+      registerIntent: "/api/intents [POST]"
+    },
+    activeIntentsCount: activeIntents.length
+  });
+});
+
 app.get("/health", (req, res) => {
   res.json({ status: "healthy", timestamp: new Date().toISOString() });
 });
