@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+contracts/node_modules/
+
+# Environment variables
+.env
+contracts/.env
+
+# Hardhat build artifacts
+contracts/cache/
+contracts/artifacts/
