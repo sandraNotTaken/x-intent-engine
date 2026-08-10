@@ -2,12 +2,20 @@
 node_modules/
 contracts/node_modules/
 backend/node_modules/
+frontend/node_modules/
 
 # Environment variables
 .env
 contracts/.env
 backend/.env
+frontend/.env
+frontend/.env.local
 
 # Hardhat build artifacts
 contracts/cache/
 contracts/artifacts/
+
+# Next.js build artifacts
+frontend/.next/
+frontend/out/
+frontend/build/

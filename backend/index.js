@@ -1,15 +1,84 @@
 const express = require("express");
+const cors = require("cors");
 require("dotenv").config();
 const { evaluateIntentCondition } = require("./geminiService");
 const { triggerOnchainSwap } = require("./executor");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 
+app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
+
+const activeIntents = [];
+const sseClients = [];
+
+function addLog(message, type = "info") {
+  const logEntry = {
+    timestamp: new Date().toLocaleTimeString("en-GB", { hour12: false }),
+    message,
+    type
+  };
+  console.log(`[${logEntry.timestamp}] [${type.toUpperCase()}] ${message}`);
+  
+  // Broadcast to all connected SSE clients
+  sseClients.forEach(client => {
+    client.res.write(`data: ${JSON.stringify(logEntry)}\n\n`);
+  });
+}
 
 app.get("/health", (req, res) => {
   res.json({ status: "healthy", timestamp: new Date().toISOString() });
+});
+
+// SSE Log Stream Route
+app.get("/api/stream-logs", (req, res) => {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Connection", "keep-alive");
+  res.flushHeaders();
+
+  const client = { id: Date.now(), res };
+  sseClients.push(client);
+  
+  addLog("Client connected to log stream", "system");
+
+  // Keep connection alive
+  const keepAliveInterval = setInterval(() => {
+    res.write(":\n\n");
+  }, 15000);
+
+  req.on("close", () => {
+    clearInterval(keepAliveInterval);
+    const idx = sseClients.findIndex(c => c.id === client.id);
+    if (idx !== -1) {
+      sseClients.splice(idx, 1);
+    }
+  });
+});
+
+// Register New Intent Route
+app.post("/api/intents", (req, res) => {
+  const { userPolicy, vaultAddress, tokenIn, tokenOut, amountIn } = req.body;
+  if (!userPolicy || !vaultAddress || !tokenIn || !tokenOut || !amountIn) {
+    return res.status(400).json({ error: "Missing required fields" });
+  }
+
+  const newIntent = {
+    id: Date.now().toString(),
+    userPolicy,
+    vaultAddress,
+    tokenIn,
+    tokenOut,
+    amountIn,
+    status: "active"
+  };
+
+  activeIntents.push(newIntent);
+  addLog(`New strategy deployed: "${userPolicy}"`, "system");
+  addLog(`Vault Address: ${vaultAddress}, Deposited Amount: ${amountIn} OKB`, "info");
+
+  res.status(201).json({ success: true, intent: newIntent });
 });
 
 const server = app.listen(PORT, () => {
@@ -20,37 +89,54 @@ const server = app.listen(PORT, () => {
 const POLL_INTERVAL = 30000; // 30 seconds
 
 async function pollAndExecute() {
-  console.log(`\n[${new Date().toISOString()}] Polling market metrics...`);
+  addLog("Polling X Layer gas metrics...", "info");
   
   // Simulate fetching market metrics
   const currentMetrics = {
-    gasPriceGwei: 4, // Simulated gas price
-    rsi: 38          // Simulated RSI
+    gasPriceGwei: parseFloat((3.5 + Math.random() * 2).toFixed(1)), // Simulated gas price
+    rsi: Math.floor(35 + Math.random() * 10)                         // Simulated RSI
   };
 
-  const userPolicy = "Swap USDT to OKB when gas is under 5 gwei and RSI < 40";
-  console.log(`Evaluating policy: "${userPolicy}"`);
-  console.log(`Metrics: Gas = ${currentMetrics.gasPriceGwei} Gwei, RSI = ${currentMetrics.rsi}`);
+  addLog(`Fetched metrics: Gas = ${currentMetrics.gasPriceGwei} gwei, RSI = ${currentMetrics.rsi}`, "info");
 
-  try {
-    const result = await evaluateIntentCondition(userPolicy, currentMetrics);
-    console.log("Evaluation Result:", result);
+  if (activeIntents.length === 0) {
+    addLog("No active intents in queue.", "info");
+    return;
+  }
 
-    if (result.should_execute) {
-      console.log("Condition MET. Triggering on-chain swap...");
-      
-      const vaultAddress = process.env.VAULT_CONTRACT_ADDRESS || "0x0000000000000000000000000000000000000000";
-      const tokenIn = "0x1111111111111111111111111111111111111111"; // Mock USDT
-      const tokenOut = "0x2222222222222222222222222222222222222222"; // Mock OKB
-      const amountIn = 10000000n; // Mock 10 USDT (6 decimals)
-      const minAmountOut = 0n;     // Mock min amount out
+  // Iterate over active intents
+  for (let i = activeIntents.length - 1; i >= 0; i--) {
+    const intent = activeIntents[i];
+    if (intent.status !== "active") continue;
 
-      await triggerOnchainSwap(vaultAddress, tokenIn, tokenOut, amountIn, minAmountOut);
-    } else {
-      console.log("Condition NOT met. Skipping swap execution.");
+    addLog(`Evaluating user strategy via Gemini 1.5 Flash...`, "system");
+    addLog(`Strategy policy: "${intent.userPolicy}"`, "system");
+
+    try {
+      const result = await evaluateIntentCondition(intent.userPolicy, currentMetrics);
+      addLog(`Evaluation Result: should_execute = ${result.should_execute} (${result.reasoning})`, "system");
+
+      if (result.should_execute) {
+        addLog("Condition met! Submitting executeSwap to X Layer Testnet...", "warn");
+        
+        const amountInBig = BigInt(Math.floor(parseFloat(intent.amountIn) * 1e18)); // Mock decimals for swap
+        const receipt = await triggerOnchainSwap(
+          intent.vaultAddress,
+          intent.tokenIn,
+          intent.tokenOut,
+          amountInBig,
+          0n
+        );
+
+        addLog(`Tx Confirmed! Hash: ${receipt.hash.substring(0, 10)}...${receipt.hash.substring(58)}`, "success");
+        intent.status = "executed";
+        activeIntents.splice(i, 1); // remove from active monitoring queue
+      } else {
+        addLog("Strategy condition not satisfied. Keeping in monitoring list.", "info");
+      }
+    } catch (error) {
+      addLog(`Error evaluating strategy: ${error.message}`, "warn");
     }
-  } catch (error) {
-    console.error("Error in polling cycle:", error);
   }
 }
 
@@ -64,7 +150,7 @@ pollAndExecute().then(() => {
 });
 const intervalId = setInterval(pollAndExecute, POLL_INTERVAL);
 
-// Graceful shutdown helper for tests/syntax checks
+// Graceful shutdown helper
 process.on("SIGINT", () => {
   console.log("Shutting down polling loop...");
   clearInterval(intervalId);
