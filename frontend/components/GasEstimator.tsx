@@ -43,7 +43,7 @@ export default function GasEstimator() {
     <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 shadow-2xl relative overflow-hidden font-mono text-xs">
       <div className="flex items-center justify-between border-b border-[#16171f] pb-3 mb-4">
         <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5 font-mono">
-          <Gauge className="w-3.5 h-3.5 text-indigo-400" />
+          <Gauge className="w-3.5 h-3.5 text-[#d4ff00]" />
           Gas Fee Oracle
         </h3>
         <span
@@ -51,7 +51,7 @@ export default function GasEstimator() {
             metrics.status === "Optimal"
               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
               : metrics.status === "Normal"
-              ? "bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
+              ? "bg-[#d4ff00]/10 text-[#d4ff00] border-[#d4ff00]/20"
               : "bg-amber-500/10 text-amber-400 border-amber-500/20"
           }`}
         >
@@ -62,7 +62,7 @@ export default function GasEstimator() {
       <div className="grid grid-cols-3 gap-3">
         <div className="bg-[#030304] border border-[#1b1c26] p-3 rounded flex items-center gap-3">
           <div className="w-7 h-7 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center shrink-0">
-            <Compass className="w-3.5 h-3.5 text-indigo-400" />
+            <Compass className="w-3.5 h-3.5 text-[#d4ff00]" />
           </div>
           <div>
             <div className="text-[9px] text-[#64748b] uppercase font-bold">Standard</div>

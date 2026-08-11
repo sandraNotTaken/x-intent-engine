@@ -62,7 +62,7 @@ export default function LiveTerminal() {
                     : log.type === "warn"
                     ? "text-amber-400"
                     : log.type === "system"
-                    ? "text-indigo-400"
+                    ? "text-[#d4ff00]"
                     : "text-slate-300"
                 }
               >

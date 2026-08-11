@@ -1,22 +1,22 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { CheckCircle2, ShieldAlert, ExternalLink, Cpu, Check, Activity, AlertCircle } from "lucide-react";
+import { Cpu, Check, Activity, AlertCircle, CheckCircle2, ExternalLink, ShieldAlert } from "lucide-react";
 
-interface Intent {
+interface IntentItem {
   id: string;
   userPolicy: string;
   vaultAddress: string;
   tokenIn: string;
   tokenOut: string;
   amountIn: string;
-  status: "monitoring" | "executed";
-  txHash: string | null;
+  status: "pending" | "executed" | "failed";
   timestamp: string;
+  txHash?: string;
 }
 
 export default function StrategyBoard() {
-  const [intents, setIntents] = useState<Intent[]>([]);
+  const [intents, setIntents] = useState<IntentItem[]>([]);
 
   useEffect(() => {
     const fetchIntents = async () => {
@@ -43,7 +43,7 @@ export default function StrategyBoard() {
           <Cpu className="w-3.5 h-3.5 text-slate-400 animate-spin" style={{ animationDuration: "12s" }} />
           Active Strategies Board
         </h3>
-        <span className="text-[9px] bg-[#11131c] text-indigo-400 px-2 py-0.5 rounded border border-[#222433] font-mono font-bold">
+        <span className="text-[9px] bg-[#11131c] text-[#d4ff00] px-2 py-0.5 rounded border border-[#222433] font-mono font-bold">
           {intents.length} STRATEGIES
         </span>
       </div>
@@ -55,7 +55,7 @@ export default function StrategyBoard() {
             <span>No strategies registered. Deploy one to begin monitoring!</span>
           </div>
         ) : (
-          <div className="border border-[#16171f] bg-[#030304] rounded divide-y divide-[#16171f]">
+          <div className="divide-y divide-[#16171f]">
             {intents.map((intent) => {
               const isExecuted = intent.status === "executed";
               
@@ -68,7 +68,7 @@ export default function StrategyBoard() {
                         &gt; &ldquo;{intent.userPolicy}&rdquo;
                       </div>
                       <div className="text-[10px] text-[#64748b] font-mono flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
-                        <span>DEPOSIT: <strong className="text-indigo-400">{intent.amountIn} OKB</strong></span>
+                        <span>DEPOSIT: <strong className="text-[#d4ff00]">{intent.amountIn} OKB</strong></span>
                         <span>CREATED: {intent.timestamp}</span>
                       </div>
                     </div>
@@ -95,25 +95,25 @@ export default function StrategyBoard() {
                     
                     {/* Active Line Progress */}
                     <div 
-                      className={`absolute top-[8px] left-[10%] h-[1px] bg-indigo-500 transition-all duration-700 z-0 ${
+                      className={`absolute top-[8px] left-[10%] h-[1px] bg-[#d4ff00] transition-all duration-700 z-0 ${
                         isExecuted ? "w-[80%]" : "w-[40%]"
                       }`}
                     />
 
                     {/* Step 1: Signed */}
                     <div className="flex flex-col items-center z-10 relative">
-                      <div className="w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[8px] font-bold">
-                        <Check className="w-2.5 h-2.5 text-white" />
+                      <div className="w-4 h-4 rounded-full bg-[#d4ff00] text-black flex items-center justify-center text-[8px] font-bold">
+                        <Check className="w-2.5 h-2.5 text-black font-black" />
                       </div>
-                      <span className="text-[8px] font-bold text-indigo-400 mt-1 uppercase">Signed</span>
+                      <span className="text-[8px] font-bold text-[#d4ff00] mt-1 uppercase">Signed</span>
                     </div>
 
                     {/* Step 2: Polling */}
                     <div className="flex flex-col items-center z-10 relative">
-                      <div className="w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[8px] font-bold">
-                        <Activity className="w-2.5 h-2.5 text-white animate-pulse" />
+                      <div className="w-4 h-4 rounded-full bg-[#d4ff00] text-black flex items-center justify-center text-[8px] font-bold">
+                        <Activity className="w-2.5 h-2.5 text-black animate-pulse" />
                       </div>
-                      <span className="text-[8px] font-bold text-indigo-400 mt-1 uppercase">Polling</span>
+                      <span className="text-[8px] font-bold text-[#d4ff00] mt-1 uppercase">Polling</span>
                     </div>
 
                     {/* Step 3: Triggered */}
@@ -121,14 +121,14 @@ export default function StrategyBoard() {
                       <div 
                         className={`w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold transition-all duration-300 ${
                           isExecuted 
-                            ? "bg-indigo-600 text-white" 
+                            ? "bg-[#d4ff00] text-black" 
                             : "bg-[#090a0f] border border-[#1b1c26] text-[#334155]"
                         }`}
                       >
-                        {isExecuted ? <Check className="w-2.5 h-2.5 text-white" /> : <AlertCircle className="w-2.5 h-2.5 text-[#334155]" />}
+                        {isExecuted ? <Check className="w-2.5 h-2.5 text-black font-black" /> : <AlertCircle className="w-2.5 h-2.5 text-[#334155]" />}
                       </div>
                       <span className={`text-[8px] font-bold mt-1 uppercase ${
-                        isExecuted ? "text-indigo-400" : "text-[#334155]"
+                        isExecuted ? "text-[#d4ff00]" : "text-[#334155]"
                       }`}>
                         Trigger
                       </span>

@@ -54,7 +54,7 @@ export default function StrategyForm() {
       <div className="flex items-center justify-between border-b border-[#16171f] pb-4 mb-5">
         <div className="flex items-center gap-2">
           <div className="w-5 h-5 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center">
-            <Cpu className="w-3 h-3 text-indigo-400" />
+            <Cpu className="w-3 h-3 text-[#d4ff00]" />
           </div>
           <span className="font-bold text-white uppercase tracking-wider text-[10px]">
             Strategy Editor
@@ -91,7 +91,7 @@ export default function StrategyForm() {
             Strategy Instruction
           </label>
           
-          <div className="relative flex border border-[#1b1c26] bg-[#030304] rounded overflow-hidden focus-within:border-indigo-500/80 transition-colors">
+          <div className="relative flex border border-[#1b1c26] bg-[#030304] rounded overflow-hidden focus-within:border-[#d4ff00]/80 transition-colors">
             {/* Line Numbers Column */}
             <div className="bg-[#090a0f] border-r border-[#1b1c26] select-none text-[#334155] text-right py-3 px-2 flex flex-col gap-1 w-9 font-bold">
               <span>01</span>
@@ -124,13 +124,13 @@ e.g. Swap USDT to OKB when gas is under 5 gwei"
               value={depositAmount}
               onChange={(e) => setDepositAmount(e.target.value)}
               placeholder="0.00"
-              className="w-full bg-[#030304] border border-[#1b1c26] focus:border-indigo-500/80 rounded py-3 pl-10 pr-16 text-white placeholder-[#475569] focus:outline-none font-bold"
+              className="w-full bg-[#030304] border border-[#1b1c26] focus:border-[#d4ff00]/80 rounded py-3 pl-10 pr-16 text-white placeholder-[#475569] focus:outline-none font-bold"
               required
             />
             <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]">
               <DollarSign className="w-4 h-4" />
             </div>
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#0f1118] text-[9px] font-black text-indigo-300 rounded border border-[#222433]">
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#0f1118] text-[9px] font-black text-[#d4ff00] rounded border border-[#222433]">
               OKB
             </div>
           </div>
@@ -139,22 +139,22 @@ e.g. Swap USDT to OKB when gas is under 5 gwei"
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
+          className="w-full bg-[#d4ff00] hover:bg-[#bce600] text-black font-bold py-3 px-4 rounded transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
         >
           {status === "loading" ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin text-black" />
               <span>Deploying...</span>
             </>
           ) : status === "success" ? (
-            <span className="text-emerald-400 font-bold flex items-center gap-1">
+            <span className="text-emerald-950 font-bold flex items-center gap-1">
               ✓ Strategy Deployed
             </span>
           ) : status === "error" ? (
-            <span className="text-red-400 font-bold">✗ Connection Error</span>
+            <span className="text-red-950 font-bold">✗ Connection Error</span>
           ) : (
             <>
-              <Play className="w-3.5 h-3.5 fill-current" />
+              <Play className="w-3.5 h-3.5 fill-current text-black" />
               <span className="tracking-wide">Deploy Strategy & Deposit</span>
             </>
           )}
