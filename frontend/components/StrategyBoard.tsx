@@ -44,7 +44,7 @@ export default function StrategyBoard() {
           Active Strategies Board
         </h3>
         <span className="text-[9px] bg-[#11131c] text-indigo-400 px-2 py-0.5 rounded border border-[#222433] font-mono font-bold">
-          {intents.length} ACTIVE_POLICIES
+          {intents.length} STRATEGIES
         </span>
       </div>
 

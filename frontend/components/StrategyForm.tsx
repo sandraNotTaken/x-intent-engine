@@ -57,11 +57,11 @@ export default function StrategyForm() {
             <Cpu className="w-3 h-3 text-indigo-400" />
           </div>
           <span className="font-bold text-white uppercase tracking-wider text-[10px]">
-            DEPLOY_STRATEGY_COMPILER.json
+            Strategy Editor
           </span>
         </div>
         <span className="text-[9px] text-[#475569] uppercase font-bold">
-          Ready for deployment
+          Ready
         </span>
       </div>
 
@@ -69,7 +69,7 @@ export default function StrategyForm() {
         {/* Preset Strategies */}
         <div>
           <label className="block text-[9px] font-bold text-[#64748b] uppercase tracking-widest mb-2">
-            {"// Preset instructions"}
+            Preset Prompts
           </label>
           <div className="space-y-1.5">
             {STRATEGY_PRESETS.map((preset, idx) => (
@@ -88,7 +88,7 @@ export default function StrategyForm() {
         {/* IDE Textarea */}
         <div>
           <label className="block text-[9px] font-bold text-[#64748b] uppercase tracking-widest mb-2">
-            {"// Natural language input console"}
+            Strategy Instruction
           </label>
           
           <div className="relative flex border border-[#1b1c26] bg-[#030304] rounded overflow-hidden focus-within:border-indigo-500/80 transition-colors">
@@ -115,7 +115,7 @@ e.g. Swap USDT to OKB when gas is under 5 gwei"
         {/* Amount Input */}
         <div>
           <label className="block text-[9px] font-bold text-[#64748b] uppercase tracking-widest mb-2">
-            {"// Initial deposit value"}
+            Initial Deposit
           </label>
           <div className="relative">
             <input
@@ -144,18 +144,18 @@ e.g. Swap USDT to OKB when gas is under 5 gwei"
           {status === "loading" ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>COMPILING_AND_DEPOSITING...</span>
+              <span>Deploying...</span>
             </>
           ) : status === "success" ? (
             <span className="text-emerald-400 font-bold flex items-center gap-1">
-              ✓ STRATEGY_DEPLOYED_SUCCESSFULLY
+              ✓ Strategy Deployed
             </span>
           ) : status === "error" ? (
-            <span className="text-red-400 font-bold">✗ CORE_NODE_CONNECTION_ERROR</span>
+            <span className="text-red-400 font-bold">✗ Connection Error</span>
           ) : (
             <>
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span className="tracking-wide">COMPILE & RUN INTENT</span>
+              <span className="tracking-wide">Deploy Strategy & Deposit</span>
             </>
           )}
         </button>

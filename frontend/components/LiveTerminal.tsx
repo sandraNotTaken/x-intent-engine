@@ -48,7 +48,7 @@ export default function LiveTerminal() {
           <div className="flex flex-col items-center justify-center h-full text-[#475569] gap-2 select-none">
             <RefreshCw className="w-5 h-5 animate-spin text-slate-700" />
             <div className="text-center text-[10px]">
-              {"// Awaiting connection to node stream logs..."}
+              {"Awaiting stream logs..."}
             </div>
           </div>
         ) : (
