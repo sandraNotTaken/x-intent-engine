@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Cpu, DollarSign, Loader2, Sparkles } from "lucide-react";
+import { Cpu, DollarSign, Loader2, Play } from "lucide-react";
 
 const STRATEGY_PRESETS = [
   "Swap USDT to OKB when gas is under 5 gwei and RSI < 40",
@@ -50,59 +50,72 @@ export default function StrategyForm() {
   };
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden group">
-      {/* Top decorative solid border line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-slate-800" />
-      
-      <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-slate-900 border border-slate-800 text-indigo-400 rounded-2xl shadow-inner">
-          <Cpu className="w-6 h-6 animate-pulse text-indigo-400" />
+    <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-6 shadow-2xl relative overflow-hidden font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-[#16171f] pb-4 mb-5">
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center">
+            <Cpu className="w-3 h-3 text-indigo-400" />
+          </div>
+          <span className="font-bold text-white uppercase tracking-wider text-[10px]">
+            DEPLOY_STRATEGY_COMPILER.json
+          </span>
         </div>
-        <div>
-          <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-            Deploy AI Strategy
-            <Sparkles className="w-4 h-4 text-purple-400 animate-bounce" />
-          </h2>
-          <p className="text-sm text-slate-400">Describe your custom intent or choose a preset</p>
-        </div>
+        <span className="text-[9px] text-[#475569] uppercase font-bold">
+          Ready for deployment
+        </span>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-5">
         {/* Preset Strategies */}
         <div>
-          <label className="block text-[10px] font-bold text-indigo-400 uppercase tracking-widest mb-2.5">
-            Quick Preset Prompts
+          <label className="block text-[9px] font-bold text-[#64748b] uppercase tracking-widest mb-2">
+            {"// Preset instructions"}
           </label>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {STRATEGY_PRESETS.map((preset, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setStrategy(preset)}
-                className="w-full text-left text-xs bg-slate-950/40 hover:bg-indigo-500/10 border border-slate-800/60 hover:border-indigo-500/30 text-slate-300 hover:text-indigo-200 p-3 rounded-xl transition-all duration-200 active:scale-[0.99] font-mono leading-relaxed"
+                className="w-full text-left text-[10px] bg-[#0a0b10] hover:bg-[#11131c] border border-[#1b1c26] text-slate-400 hover:text-white p-2.5 rounded transition-all duration-200"
               >
-                {preset}
+                &gt; {preset}
               </button>
             ))}
           </div>
         </div>
 
+        {/* IDE Textarea */}
         <div>
-          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">
-            Intent Strategy Instruction
+          <label className="block text-[9px] font-bold text-[#64748b] uppercase tracking-widest mb-2">
+            {"// Natural language input console"}
           </label>
-          <textarea
-            value={strategy}
-            onChange={(e) => setStrategy(e.target.value)}
-            placeholder="Describe your execution strategy in plain english..."
-            className="w-full h-28 bg-slate-950/80 border border-slate-800/60 focus:border-indigo-500/80 rounded-2xl p-4 text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300 resize-none text-sm leading-relaxed font-mono"
-            required
-          />
+          
+          <div className="relative flex border border-[#1b1c26] bg-[#030304] rounded overflow-hidden focus-within:border-indigo-500/80 transition-colors">
+            {/* Line Numbers Column */}
+            <div className="bg-[#090a0f] border-r border-[#1b1c26] select-none text-[#334155] text-right py-3 px-2 flex flex-col gap-1 w-9 font-bold">
+              <span>01</span>
+              <span>02</span>
+              <span>03</span>
+              <span>04</span>
+              <span>05</span>
+            </div>
+            
+            <textarea
+              value={strategy}
+              onChange={(e) => setStrategy(e.target.value)}
+              placeholder="Describe your execution strategy in plain English...
+e.g. Swap USDT to OKB when gas is under 5 gwei"
+              className="flex-1 min-h-[90px] bg-transparent p-3 text-[#e2e8f0] placeholder-[#475569] focus:outline-none resize-none leading-relaxed"
+              required
+            />
+          </div>
         </div>
 
+        {/* Amount Input */}
         <div>
-          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">
-            Initial Vault Deposit (OKB)
+          <label className="block text-[9px] font-bold text-[#64748b] uppercase tracking-widest mb-2">
+            {"// Initial deposit value"}
           </label>
           <div className="relative">
             <input
@@ -111,13 +124,13 @@ export default function StrategyForm() {
               value={depositAmount}
               onChange={(e) => setDepositAmount(e.target.value)}
               placeholder="0.00"
-              className="w-full bg-slate-950/80 border border-slate-800/60 focus:border-indigo-500/80 rounded-2xl py-4 pl-12 pr-16 text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300 font-mono text-lg font-bold"
+              className="w-full bg-[#030304] border border-[#1b1c26] focus:border-indigo-500/80 rounded py-3 pl-10 pr-16 text-white placeholder-[#475569] focus:outline-none font-bold"
               required
             />
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
-              <DollarSign className="w-5 h-5" />
+            <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]">
+              <DollarSign className="w-4 h-4" />
             </div>
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-slate-800/80 text-xs font-black text-indigo-300 rounded-lg border border-slate-700 font-mono">
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#0f1118] text-[9px] font-black text-indigo-300 rounded border border-[#222433]">
               OKB
             </div>
           </div>
@@ -126,21 +139,24 @@ export default function StrategyForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="w-full relative overflow-hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl transition-all duration-300 shadow-xl shadow-indigo-600/10 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none hover:shadow-indigo-600/20 hover:scale-[1.01]"
+          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
         >
           {status === "loading" ? (
-            <span className="flex items-center justify-center gap-2">
-              <Loader2 className="w-5 h-5 animate-spin" />
-              Deploying Strategy & Depositing Capital...
-            </span>
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>COMPILING_AND_DEPOSITING...</span>
+            </>
           ) : status === "success" ? (
-            <span className="text-emerald-300 font-bold flex items-center justify-center gap-1.5 animate-pulse">
-              ✓ Protocol Strategy Deployed Successfully
+            <span className="text-emerald-400 font-bold flex items-center gap-1">
+              ✓ STRATEGY_DEPLOYED_SUCCESSFULLY
             </span>
           ) : status === "error" ? (
-            <span className="text-red-400 font-bold">✗ Node Connection Error</span>
+            <span className="text-red-400 font-bold">✗ CORE_NODE_CONNECTION_ERROR</span>
           ) : (
-            <span className="tracking-wide">Deploy Strategy & Deposit</span>
+            <>
+              <Play className="w-3.5 h-3.5 fill-current" />
+              <span className="tracking-wide">COMPILE & RUN INTENT</span>
+            </>
           )}
         </button>
       </form>

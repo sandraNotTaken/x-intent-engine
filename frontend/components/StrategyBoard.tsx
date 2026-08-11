@@ -37,151 +37,141 @@ export default function StrategyBoard() {
   }, []);
 
   return (
-    <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-slate-850" />
-      
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2 font-mono">
-          <Cpu className="w-4 h-4 text-slate-400 animate-spin" style={{ animationDuration: "12s" }} />
+    <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 shadow-2xl relative overflow-hidden font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-[#16171f] pb-3 mb-4">
+        <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5 font-mono">
+          <Cpu className="w-3.5 h-3.5 text-slate-400 animate-spin" style={{ animationDuration: "12s" }} />
           Active Strategies Board
         </h3>
-        <span className="text-[10px] bg-slate-800/60 text-slate-300 px-3 py-1 rounded-full border border-slate-700/50 font-mono font-bold">
-          {intents.length} Deployed
+        <span className="text-[9px] bg-[#11131c] text-indigo-400 px-2 py-0.5 rounded border border-[#222433] font-mono font-bold">
+          {intents.length} ACTIVE_POLICIES
         </span>
       </div>
 
-      <div className="space-y-6 max-h-[350px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-800">
+      <div className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
         {intents.length === 0 ? (
-          <div className="text-center py-10 text-slate-500 font-mono text-xs border border-dashed border-slate-800/80 rounded-2xl flex flex-col items-center justify-center gap-3">
-            <ShieldAlert className="w-6 h-6 text-slate-700 animate-pulse" />
-            <span>No strategies registered. Deploy one above to start monitoring!</span>
+          <div className="text-center py-8 text-slate-500 font-mono text-[11px] border border-dashed border-[#1b1c26] rounded flex flex-col items-center justify-center gap-2 select-none">
+            <ShieldAlert className="w-5 h-5 text-slate-700 animate-pulse" />
+            <span>No strategies registered. Deploy one to begin monitoring!</span>
           </div>
         ) : (
-          intents.map((intent) => {
-            const isExecuted = intent.status === "executed";
-            
-            return (
-              <div
-                key={intent.id}
-                className={`bg-slate-950/40 border p-6 rounded-2xl transition-all duration-300 relative overflow-hidden ${
-                  isExecuted
-                    ? "border-emerald-500/20 hover:border-emerald-500/30"
-                    : "border-slate-800/60 hover:border-slate-700/60"
-                }`}
-              >
-                {/* Intent Details Header */}
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <div className="space-y-1">
-                    <div className="text-sm font-mono text-slate-200 leading-relaxed font-medium">
-                      &ldquo;{intent.userPolicy}&rdquo;
+          <div className="border border-[#16171f] bg-[#030304] rounded divide-y divide-[#16171f]">
+            {intents.map((intent) => {
+              const isExecuted = intent.status === "executed";
+              
+              return (
+                <div key={intent.id} className="p-4 space-y-4 hover:bg-[#07080c]/50 transition-colors">
+                  {/* Title & Info */}
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="text-xs font-bold text-slate-200 leading-normal">
+                        &gt; &ldquo;{intent.userPolicy}&rdquo;
+                      </div>
+                      <div className="text-[10px] text-[#64748b] font-mono flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
+                        <span>DEPOSIT: <strong className="text-indigo-400">{intent.amountIn} OKB</strong></span>
+                        <span>CREATED: {intent.timestamp}</span>
+                      </div>
                     </div>
-                    <div className="text-[10px] text-slate-500 font-mono flex items-center gap-4 mt-2">
-                      <span>Deposit: <strong className="text-slate-300 font-bold">{intent.amountIn} OKB</strong></span>
-                      <span>Created: {intent.timestamp}</span>
+
+                    <div className="shrink-0 pt-0.5">
+                      {isExecuted ? (
+                        <span className="flex items-center gap-1 text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                          SUCCESS
+                        </span>
+                      ) : (
+                        <span className="flex items-center gap-1 text-[9px] bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                          <span className="w-1 h-1 rounded-full bg-amber-400 animate-ping"></span>
+                          POLLING
+                        </span>
+                      )}
                     </div>
                   </div>
 
-                  <div className="flex flex-col items-end gap-1.5 shrink-0">
-                    {isExecuted ? (
-                      <span className="flex items-center gap-1.5 text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full font-bold uppercase tracking-wider">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                        Executed
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-1.5 text-[9px] bg-amber-500/10 text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full font-bold uppercase tracking-wider">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-                        Monitoring
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Progress Stepper Visualizer - Hackathon Win Element */}
-                <div className="mt-4 mb-4 pt-4 border-t border-slate-900/60">
-                  <div className="relative flex justify-between max-w-md mx-auto">
+                  {/* Visual Stepper */}
+                  <div className="relative flex justify-between max-w-sm mx-auto px-4 pt-1">
                     {/* Background line */}
-                    <div className="absolute top-[9px] left-[5%] right-[5%] h-0.5 bg-slate-900 z-0" />
+                    <div className="absolute top-[8px] left-[10%] right-[10%] h-[1px] bg-[#16171f] z-0" />
                     
                     {/* Active Line Progress */}
                     <div 
-                      className={`absolute top-[9px] left-[5%] h-0.5 bg-indigo-500 transition-all duration-700 z-0 ${
-                        isExecuted ? "w-[90%]" : "w-[45%]"
+                      className={`absolute top-[8px] left-[10%] h-[1px] bg-indigo-500 transition-all duration-700 z-0 ${
+                        isExecuted ? "w-[80%]" : "w-[40%]"
                       }`}
                     />
 
                     {/* Step 1: Signed */}
                     <div className="flex flex-col items-center z-10 relative">
-                      <div className="w-5 h-5 rounded-full bg-indigo-500 text-white flex items-center justify-center text-[9px] font-bold">
-                        <Check className="w-3 h-3 text-white" />
+                      <div className="w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[8px] font-bold">
+                        <Check className="w-2.5 h-2.5 text-white" />
                       </div>
-                      <span className="text-[9px] font-bold text-indigo-400 font-mono mt-1.5 uppercase">Signed</span>
+                      <span className="text-[8px] font-bold text-indigo-400 mt-1 uppercase">Signed</span>
                     </div>
 
-                    {/* Step 2: Monitoring */}
+                    {/* Step 2: Polling */}
                     <div className="flex flex-col items-center z-10 relative">
-                      <div className="w-5 h-5 rounded-full bg-indigo-500 text-white flex items-center justify-center text-[9px] font-bold">
-                        <Activity className="w-3 h-3 text-white animate-pulse" />
+                      <div className="w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[8px] font-bold">
+                        <Activity className="w-2.5 h-2.5 text-white animate-pulse" />
                       </div>
-                      <span className="text-[9px] font-bold text-indigo-400 font-mono mt-1.5 uppercase">Polling</span>
+                      <span className="text-[8px] font-bold text-indigo-400 mt-1 uppercase">Polling</span>
                     </div>
 
                     {/* Step 3: Triggered */}
                     <div className="flex flex-col items-center z-10 relative">
                       <div 
-                        className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all duration-300 ${
+                        className={`w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold transition-all duration-300 ${
                           isExecuted 
-                            ? "bg-indigo-500 text-white" 
-                            : "bg-slate-900 border border-slate-800 text-slate-500"
+                            ? "bg-indigo-600 text-white" 
+                            : "bg-[#090a0f] border border-[#1b1c26] text-[#334155]"
                         }`}
                       >
-                        {isExecuted ? <Check className="w-3 h-3 text-white" /> : <AlertCircle className="w-3 h-3 text-slate-500" />}
+                        {isExecuted ? <Check className="w-2.5 h-2.5 text-white" /> : <AlertCircle className="w-2.5 h-2.5 text-[#334155]" />}
                       </div>
-                      <span className={`text-[9px] font-bold font-mono mt-1.5 uppercase ${
-                        isExecuted ? "text-indigo-400" : "text-slate-600"
+                      <span className={`text-[8px] font-bold mt-1 uppercase ${
+                        isExecuted ? "text-indigo-400" : "text-[#334155]"
                       }`}>
-                        Triggered
+                        Trigger
                       </span>
                     </div>
 
                     {/* Step 4: Success */}
                     <div className="flex flex-col items-center z-10 relative">
                       <div 
-                        className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all duration-300 ${
+                        className={`w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold transition-all duration-300 ${
                           isExecuted 
                             ? "bg-emerald-500 text-white" 
-                            : "bg-slate-900 border border-slate-800 text-slate-500"
+                            : "bg-[#090a0f] border border-[#1b1c26] text-[#334155]"
                         }`}
                       >
-                        {isExecuted ? <Check className="w-3 h-3 text-white" /> : "4"}
+                        {isExecuted ? <Check className="w-2.5 h-2.5 text-white" /> : "4"}
                       </div>
-                      <span className={`text-[9px] font-bold font-mono mt-1.5 uppercase ${
-                        isExecuted ? "text-emerald-400" : "text-slate-600"
+                      <span className={`text-[8px] font-bold mt-1 uppercase ${
+                        isExecuted ? "text-emerald-400" : "text-[#334155]"
                       }`}>
                         Success
                       </span>
                     </div>
-
                   </div>
+
+                  {/* Tx explorer hash link */}
+                  {intent.txHash && (
+                    <div className="pt-2 border-t border-[#16171f] flex items-center justify-between text-[9px] font-mono">
+                      <span className="text-[#475569]">ONCHAIN_TX:</span>
+                      <a
+                        href={`https://www.okx.com/explorer/xlayer-test/tx/${intent.txHash}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 transition-colors"
+                      >
+                        {intent.txHash.substring(0, 16)}...{intent.txHash.substring(intent.txHash.length - 12)}
+                        <ExternalLink className="w-2.5 h-2.5 text-emerald-400" />
+                      </a>
+                    </div>
+                  )}
                 </div>
-
-                {/* Explorer Links */}
-                {intent.txHash && (
-                  <div className="mt-5 pt-4 border-t border-slate-900/60 flex items-center justify-between text-[10px] font-mono">
-                    <span className="text-slate-500">Receipt Hash:</span>
-                    <a
-                      href={`https://www.okx.com/explorer/xlayer-test/tx/${intent.txHash}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1.5 transition-colors"
-                    >
-                      {intent.txHash.substring(0, 14)}...{intent.txHash.substring(intent.txHash.length - 10)}
-                      <ExternalLink className="w-3 h-3 text-emerald-400" />
-                    </a>
-                  </div>
-                )}
-              </div>
-            );
-          })
+              );
+            })}
+          </div>
         )}
       </div>
     </div>

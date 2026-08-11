@@ -33,21 +33,21 @@ export default function GasEstimator() {
 
   if (!metrics) {
     return (
-      <div className="bg-slate-900/40 backdrop-blur-xl border border-slate-800/60 rounded-3xl p-6 h-[170px] animate-pulse flex items-center justify-center text-slate-500 font-mono text-xs">
-        Connecting to gas station...
+      <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 animate-pulse flex items-center justify-center text-slate-500 font-mono text-xs">
+        Connecting to gas oracle...
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden group">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2 font-mono">
-          <Gauge className="w-4 h-4 text-indigo-400" />
-          X Layer Gas Station
+    <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 shadow-2xl relative overflow-hidden font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-[#16171f] pb-3 mb-4">
+        <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5 font-mono">
+          <Gauge className="w-3.5 h-3.5 text-indigo-400" />
+          Gas Fee Oracle
         </h3>
         <span
-          className={`text-[9px] px-2.5 py-1 rounded-full font-black font-mono tracking-wider uppercase border ${
+          className={`text-[9px] px-2 py-0.5 rounded font-bold uppercase border ${
             metrics.status === "Optimal"
               ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
               : metrics.status === "Normal"
@@ -55,27 +55,39 @@ export default function GasEstimator() {
               : "bg-amber-500/10 text-amber-400 border-amber-500/20"
           }`}
         >
-          {metrics.status} Execution
+          {metrics.status} Execution Status
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-3.5">
-        <div className="bg-slate-950/40 border border-slate-800/40 p-3 rounded-xl text-center transition-all duration-300 hover:border-slate-800">
-          <Zap className="w-4 h-4 text-amber-400 mx-auto mb-1 animate-pulse" />
-          <div className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Instant</div>
-          <div className="text-sm font-mono font-bold text-white mt-0.5">{metrics.instant} Gwei</div>
+      <div className="grid grid-cols-3 gap-3">
+        <div className="bg-[#030304] border border-[#1b1c26] p-3 rounded flex items-center gap-3">
+          <div className="w-7 h-7 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center shrink-0">
+            <Compass className="w-3.5 h-3.5 text-indigo-400" />
+          </div>
+          <div>
+            <div className="text-[9px] text-[#64748b] uppercase font-bold">Standard</div>
+            <div className="text-xs font-bold text-white mt-0.5">{metrics.standard} Gwei</div>
+          </div>
         </div>
 
-        <div className="bg-slate-950/40 border border-slate-800/40 p-3 rounded-xl text-center transition-all duration-300 hover:border-slate-800">
-          <Flame className="w-4 h-4 text-orange-400 mx-auto mb-1" />
-          <div className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Fast</div>
-          <div className="text-sm font-mono font-bold text-white mt-0.5">{metrics.fast} Gwei</div>
+        <div className="bg-[#030304] border border-[#1b1c26] p-3 rounded flex items-center gap-3">
+          <div className="w-7 h-7 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center shrink-0">
+            <Flame className="w-3.5 h-3.5 text-orange-400" />
+          </div>
+          <div>
+            <div className="text-[9px] text-[#64748b] uppercase font-bold">Fast</div>
+            <div className="text-xs font-bold text-white mt-0.5">{metrics.fast} Gwei</div>
+          </div>
         </div>
 
-        <div className="bg-slate-950/40 border border-slate-800/40 p-3 rounded-xl text-center transition-all duration-300 hover:border-slate-800">
-          <Compass className="w-4 h-4 text-indigo-400 mx-auto mb-1" />
-          <div className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Standard</div>
-          <div className="text-sm font-mono font-bold text-white mt-0.5">{metrics.standard} Gwei</div>
+        <div className="bg-[#030304] border border-[#1b1c26] p-3 rounded flex items-center gap-3">
+          <div className="w-7 h-7 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center shrink-0">
+            <Zap className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+          </div>
+          <div>
+            <div className="text-[9px] text-[#64748b] uppercase font-bold">Instant</div>
+            <div className="text-xs font-bold text-white mt-0.5">{metrics.instant} Gwei</div>
+          </div>
         </div>
       </div>
     </div>
