@@ -25,6 +25,7 @@ export default function Home() {
 
   // Navigation Workspace Tabs
   const [activeTab, setActiveTab] = useState<"terminal" | "vaults" | "docs">("terminal");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   // Custom toast state
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -259,47 +260,105 @@ export default function Home() {
       {/* Main Workspace Frame */}
       <div className="flex-1 flex w-full">
         {/* Left Side Navigation Pane */}
-        <aside className="w-16 border-r border-[#16171f] bg-[#07080c] hidden md:flex flex-col items-center py-6 gap-6">
+        {/* Collapsible Left Side Navigation Pane */}
+        <aside 
+          className={`border-r border-[#16171f] bg-[#07080c] hidden md:flex flex-col py-6 gap-2 transition-all duration-300 ease-in-out overflow-hidden shrink-0 ${
+            isSidebarOpen ? "w-60 px-4" : "w-0 px-0 border-r-0"
+          }`}
+        >
+          {/* Navigation Title - visible only if sidebar is open */}
+          {isSidebarOpen && (
+            <div className="text-[10px] font-bold text-[#475569] uppercase tracking-widest px-3 mb-4 select-none font-mono">
+              {"// Navigation"}
+            </div>
+          )}
+
           <button 
             onClick={() => setActiveTab("terminal")}
-            className={`p-2.5 rounded transition-all ${activeTab === "terminal" ? "bg-[#161724] text-indigo-400" : "text-[#475569] hover:text-[#94a3b8]"}`}
-            title="Terminal Workspace"
+            className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded transition-all font-mono text-xs ${
+              activeTab === "terminal" 
+                ? "bg-[#161724] text-indigo-400 font-bold border border-[#23253b]" 
+                : "text-[#94a3b8] hover:bg-[#0c0d13] hover:text-white border border-transparent"
+            }`}
           >
-            <BarChart2 className="w-5 h-5" />
+            <BarChart2 className="w-4 h-4 shrink-0" />
+            {isSidebarOpen && <span className="truncate">Dashboard</span>}
           </button>
+
           <button 
             onClick={() => setActiveTab("vaults")}
-            className={`p-2.5 rounded transition-all ${activeTab === "vaults" ? "bg-[#161724] text-indigo-400" : "text-[#475569] hover:text-[#94a3b8]"}`}
-            title="Vault Status"
+            className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded transition-all font-mono text-xs ${
+              activeTab === "vaults" 
+                ? "bg-[#161724] text-indigo-400 font-bold border border-[#23253b]" 
+                : "text-[#94a3b8] hover:bg-[#0c0d13] hover:text-white border border-transparent"
+            }`}
           >
-            <Briefcase className="w-5 h-5" />
+            <Briefcase className="w-4 h-4 shrink-0" />
+            {isSidebarOpen && <span className="truncate">Vault Registry</span>}
           </button>
+
           <button 
             onClick={() => setActiveTab("docs")}
-            className={`p-2.5 rounded transition-all ${activeTab === "docs" ? "bg-[#161724] text-indigo-400" : "text-[#475569] hover:text-[#94a3b8]"}`}
-            title="Protocol Documentation"
+            className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded transition-all font-mono text-xs ${
+              activeTab === "docs" 
+                ? "bg-[#161724] text-indigo-400 font-bold border border-[#23253b]" 
+                : "text-[#94a3b8] hover:bg-[#0c0d13] hover:text-white border border-transparent"
+            }`}
           >
-            <FileText className="w-5 h-5" />
+            <FileText className="w-4 h-4 shrink-0" />
+            {isSidebarOpen && <span className="truncate">Documentation</span>}
           </button>
-          <div className="mt-auto flex flex-col gap-5 text-[#475569]">
-            <div className="cursor-pointer" title="Security Whitelists active">
-              <Shield className="w-4 h-4 hover:text-[#94a3b8]" />
+
+          {/* Lower Action Items */}
+          <div className="mt-auto flex flex-col gap-2 pt-6 border-t border-[#16171f]">
+            <div 
+              className="w-full flex items-center gap-3.5 px-3 py-2 rounded text-[#475569] hover:text-[#94a3b8] cursor-pointer font-mono text-xs border border-transparent" 
+              title="Security Whitelists active"
+            >
+              <Shield className="w-4 h-4 shrink-0" />
+              {isSidebarOpen && <span className="truncate">Secure Whitelist</span>}
             </div>
-            <Settings className="w-4 h-4 hover:text-[#94a3b8] cursor-pointer" />
+            
+            <div className="w-full flex items-center gap-3.5 px-3 py-2 rounded text-[#475569] hover:text-[#94a3b8] cursor-pointer font-mono text-xs border border-transparent">
+              <Settings className="w-4 h-4 shrink-0" />
+              {isSidebarOpen && <span className="truncate">Settings</span>}
+            </div>
           </div>
         </aside>
 
         {/* Content Pane */}
         <div className="flex-1 p-6 lg:p-8 flex flex-col gap-6 overflow-y-auto max-w-7xl mx-auto w-full">
-          {/* Header Description */}
+          {/* Workspace Title & Actions */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#16171f] pb-6">
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-white font-mono uppercase">
-                CONSOLE // DEFI_SOLVER
-              </h1>
-              <p className="text-[#64748b] text-[11px] mt-1 font-mono leading-relaxed">
-                Deploy dynamic natural language policies compiled by Gemini 1.5 Flash into secure, non-custodial X Layer execution vaults.
-              </p>
+            <div className="flex items-center gap-3.5">
+              {/* Sidebar layout toggle button */}
+              <button 
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                className="p-1.5 rounded border border-[#222433] bg-[#0d0e14] hover:bg-[#161824] text-slate-400 hover:text-white transition-all duration-200 shrink-0"
+                title={isSidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
+              >
+                <svg 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round" 
+                  className="w-4 h-4"
+                >
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M9 3v18" />
+                </svg>
+              </button>
+              <div>
+                <h1 className="text-xl font-bold tracking-tight text-white font-mono uppercase">
+                  CONSOLE // DEFI_SOLVER
+                </h1>
+                <p className="text-[#64748b] text-[11px] mt-1 font-mono leading-relaxed">
+                  Deploy dynamic natural language policies compiled by Gemini 1.5 Flash into secure, non-custodial X Layer execution vaults.
+                </p>
+              </div>
             </div>
 
             {/* Quick Metrics Cards */}
