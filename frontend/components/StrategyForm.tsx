@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Cpu, DollarSign, Loader2, Play } from "lucide-react";
+import { API_BASE_URL } from "../utils/config";
 
 const STRATEGY_PRESETS = [
   "Swap USDT to OKB when gas is under 5 gwei and RSI < 40",
@@ -20,7 +21,7 @@ export default function StrategyForm() {
     
     setStatus("loading");
     try {
-      const response = await fetch("http://localhost:5000/api/intents", {
+      const response = await fetch(`${API_BASE_URL}/api/intents`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

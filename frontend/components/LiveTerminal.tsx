@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { RefreshCw } from "lucide-react";
+import { API_BASE_URL } from "../utils/config";
 
 interface LogEntry {
   timestamp: string;
@@ -19,7 +20,7 @@ export default function LiveTerminal() {
 
   useEffect(() => {
     // Connect to Server-Sent Events endpoint on the backend
-    const eventSource = new EventSource("http://localhost:5000/api/stream-logs");
+    const eventSource = new EventSource(`${API_BASE_URL}/api/stream-logs`);
 
     eventSource.onmessage = (event) => {
       try {

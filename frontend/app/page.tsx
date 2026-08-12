@@ -6,6 +6,7 @@ import LiveTerminal from "../components/LiveTerminal";
 import GasEstimator from "../components/GasEstimator";
 import StrategyBoard from "../components/StrategyBoard";
 import { Database, Wallet, ArrowUpRight, BarChart2, Briefcase, FileText, Settings, Shield } from "lucide-react";
+import { API_BASE_URL } from "../utils/config";
 
 interface Toast {
   id: string;
@@ -80,7 +81,7 @@ export default function Home() {
   useEffect(() => {
     const monitorIntents = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/intents");
+        const res = await fetch(`${API_BASE_URL}/api/intents`);
         if (res.ok) {
           const data: { id: string; status: string; amountIn?: string }[] = await res.json();
           
@@ -117,7 +118,7 @@ export default function Home() {
   useEffect(() => {
     const fetchLiveMetrics = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/gas-metrics");
+        const res = await fetch(`${API_BASE_URL}/api/gas-metrics`);
         if (res.ok) {
           const data = await res.json();
           setGasPrice(data.standard.toFixed(1));

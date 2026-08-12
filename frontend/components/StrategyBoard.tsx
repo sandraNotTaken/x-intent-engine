@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Cpu, Check, Activity, AlertCircle, CheckCircle2, ExternalLink, ShieldAlert } from "lucide-react";
+import { API_BASE_URL } from "../utils/config";
 
 interface IntentItem {
   id: string;
@@ -21,7 +22,7 @@ export default function StrategyBoard() {
   useEffect(() => {
     const fetchIntents = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/intents");
+        const res = await fetch(`${API_BASE_URL}/api/intents`);
         if (res.ok) {
           const data = await res.json();
           setIntents(data);

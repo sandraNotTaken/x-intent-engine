@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Gauge, Zap, Flame, Compass } from "lucide-react";
+import { API_BASE_URL } from "../utils/config";
 
 interface GasMetrics {
   instant: number;
@@ -16,7 +17,7 @@ export default function GasEstimator() {
   useEffect(() => {
     const fetchMetrics = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/gas-metrics");
+        const res = await fetch(`${API_BASE_URL}/api/gas-metrics`);
         if (res.ok) {
           const data = await res.json();
           setMetrics(data);
