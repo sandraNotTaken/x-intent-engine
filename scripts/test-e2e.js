@@ -3,7 +3,7 @@ const { triggerOnchainSwap } = require("../backend/executor");
 
 async function runE2ETest() {
   console.log("====================================================");
-  console.log("   X-INTENT ENGINE: END-TO-END INTEGRATION TEST   ");
+  console.log("   INTENTX PROTOCOL: END-TO-END INTEGRATION TEST  ");
   console.log("====================================================");
 
   // 1. Simulating an Intent Submission

@@ -49,7 +49,7 @@ function addLog(message, type = "info") {
 
 app.get("/", (req, res) => {
   res.json({
-    name: "X-Intent Engine API Backend",
+    name: "IntentX Protocol API Backend",
     version: "1.0.0",
     description: "Autonomous AI Intent Execution Protocol on X Layer",
     status: "active",

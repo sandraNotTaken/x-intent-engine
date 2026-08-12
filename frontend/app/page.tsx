@@ -189,8 +189,8 @@ export default function Home() {
       >
         {isSidebarOpen && (
           <div className="px-3 mb-6">
-            <div className="text-sm font-bold text-white tracking-wide uppercase font-mono">X-INTENT</div>
-            <div className="text-[9px] text-[#64748b] font-bold uppercase tracking-wider mt-0.5">Execution Protocol</div>
+            <div className="text-sm font-bold text-white tracking-wide uppercase font-mono">IntentX</div>
+            <div className="text-[9px] text-[#64748b] font-bold uppercase tracking-wider mt-0.5">Protocol</div>
           </div>
         )}
 
@@ -285,7 +285,7 @@ export default function Home() {
                   <Database className="w-3 h-3 text-[#d4ff00]" />
                 </div>
                 <span className="text-xs font-bold tracking-widest text-white font-mono uppercase">
-                  X-INTENT <span className="text-[#64748b]">v1.0.0</span>
+                  INTENTX <span className="text-[#64748b]">PROTOCOL</span>
                 </span>
               </div>
             </div>
@@ -428,7 +428,7 @@ export default function Home() {
                 Execution Protocol Documentation
               </h3>
               <p>
-                The X-Intent Engine uses an off-chain decision engine connected to an on-chain execution smart contract (IntentVault.sol) on the OKX X Layer network.
+                IntentX Protocol uses an off-chain decision engine connected to an on-chain execution smart contract (IntentVault.sol) on the OKX X Layer network.
               </p>
               <h4 className="text-white font-bold mt-4 uppercase">Security Framework:</h4>
               <ul className="list-disc pl-5 space-y-1 text-[#94a3b8]">

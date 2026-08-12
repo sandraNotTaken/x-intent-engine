@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "x-intent-engine",
+  title: "IntentX Protocol",
   description: "Autonomous AI Intent Execution Protocol on X Layer",
 };
 
