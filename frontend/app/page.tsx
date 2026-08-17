@@ -190,8 +190,8 @@ export default function Home() {
       >
         {isSidebarOpen && (
           <div className="px-3 mb-6 flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-black border border-[#222433] rounded overflow-hidden flex items-center justify-center shrink-0">
-              <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover" />
+            <div className="w-7 h-7 bg-black border border-[#d4ff00]/30 rounded overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(212,255,0,0.1)]">
+              <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
             </div>
             <div>
               <div className="text-sm font-bold text-white tracking-wide uppercase font-mono leading-none">IntentX</div>
@@ -287,8 +287,8 @@ export default function Home() {
               </button>
 
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 bg-black border border-[#222433] rounded overflow-hidden flex items-center justify-center shrink-0">
-                  <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover" />
+                <div className="w-6 h-6 bg-black border border-[#d4ff00]/30 rounded overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(212,255,0,0.1)]">
+                  <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
                 </div>
                 <span className="text-xs font-bold tracking-widest text-white font-mono uppercase">
                   INTENTX <span className="text-[#64748b]">PROTOCOL</span>
