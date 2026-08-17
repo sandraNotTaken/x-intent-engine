@@ -5,7 +5,7 @@ import StrategyForm from "../components/StrategyForm";
 import LiveTerminal from "../components/LiveTerminal";
 import GasEstimator from "../components/GasEstimator";
 import StrategyBoard from "../components/StrategyBoard";
-import { Database, Wallet, ArrowUpRight, BarChart2, Briefcase, FileText, Settings, Shield } from "lucide-react";
+import { Wallet, ArrowUpRight, BarChart2, Briefcase, FileText, Settings, Shield } from "lucide-react";
 import { API_BASE_URL } from "../utils/config";
 
 interface Toast {
@@ -189,9 +189,14 @@ export default function Home() {
         }`}
       >
         {isSidebarOpen && (
-          <div className="px-3 mb-6">
-            <div className="text-sm font-bold text-white tracking-wide uppercase font-mono">IntentX</div>
-            <div className="text-[9px] text-[#64748b] font-bold uppercase tracking-wider mt-0.5">Protocol</div>
+          <div className="px-3 mb-6 flex items-center gap-2.5">
+            <div className="w-7 h-7 bg-black border border-[#222433] rounded overflow-hidden flex items-center justify-center shrink-0">
+              <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover" />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-white tracking-wide uppercase font-mono leading-none">IntentX</div>
+              <div className="text-[9px] text-[#64748b] font-bold uppercase tracking-wider mt-1 leading-none">Protocol</div>
+            </div>
           </div>
         )}
 
@@ -282,8 +287,8 @@ export default function Home() {
               </button>
 
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center">
-                  <Database className="w-3 h-3 text-[#d4ff00]" />
+                <div className="w-6 h-6 bg-black border border-[#222433] rounded overflow-hidden flex items-center justify-center shrink-0">
+                  <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover" />
                 </div>
                 <span className="text-xs font-bold tracking-widest text-white font-mono uppercase">
                   INTENTX <span className="text-[#64748b]">PROTOCOL</span>
