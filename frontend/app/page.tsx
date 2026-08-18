@@ -202,8 +202,8 @@ export default function Home() {
                   <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white tracking-wide uppercase font-mono leading-none">IntentX</div>
-                  <div className="text-[8px] text-[#64748b] font-bold uppercase tracking-wider mt-0.5 leading-none">Protocol</div>
+                  <div className="text-xs font-logo tracking-[0.2em] text-white uppercase leading-none select-none">Intent<span className="text-[#d4ff00]">X</span></div>
+                  <div className="text-[7px] text-[#64748b] font-bold uppercase tracking-[0.15em] mt-1 leading-none font-sans select-none">Protocol</div>
                 </div>
               </div>
             </div>
@@ -285,8 +285,8 @@ export default function Home() {
                 <div className="w-6 h-6 bg-black border border-[#d4ff00]/30 rounded overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(212,255,0,0.1)]">
                   <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
                 </div>
-                <span className="text-xs font-bold tracking-widest text-white font-mono uppercase">
-                  INTENTX <span className="text-[#64748b] hidden sm:inline">PROTOCOL</span>
+                <span className="text-xs font-logo tracking-[0.25em] text-white uppercase select-none">
+                  INTENT<span className="text-[#d4ff00]">X</span> <span className="text-[#64748b] font-sans font-bold tracking-widest text-[9px] ml-1.5 hidden sm:inline">PROTOCOL</span>
                 </span>
               </div>
             </div>
