@@ -132,6 +132,24 @@ app.post("/api/intents", (req, res) => {
   res.status(201).json({ success: true, intent: newIntent });
 });
 
+// Delete/Cancel an active strategy
+app.delete("/api/intents/:id", (req, res) => {
+  const { id } = req.params;
+  
+  const activeIndex = activeIntents.findIndex(intent => intent.id === id);
+  if (activeIndex !== -1) {
+    activeIntents.splice(activeIndex, 1);
+  }
+  
+  const storeIndex = intentsStore.findIndex(intent => intent.id === id);
+  if (storeIndex !== -1) {
+    intentsStore.splice(storeIndex, 1);
+  }
+  
+  addLog(`Strategy ${id} has been cancelled and deleted.`, "info");
+  res.json({ success: true });
+});
+
 const server = app.listen(PORT, () => {
   console.log(`Backend server listening on port ${PORT}`);
 });

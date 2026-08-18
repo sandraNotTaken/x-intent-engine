@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Cpu, Check, Activity, AlertCircle, CheckCircle2, ExternalLink, ShieldAlert } from "lucide-react";
+import { Cpu, Check, Activity, AlertCircle, CheckCircle2, ExternalLink, ShieldAlert, Trash2 } from "lucide-react";
 import { API_BASE_URL } from "../utils/config";
 
 interface IntentItem {
@@ -39,6 +39,19 @@ export default function StrategyBoard() {
     const interval = setInterval(fetchIntents, 4000);
     return () => clearInterval(interval);
   }, []);
+
+  const handleDelete = async (id: string) => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/intents/${id}`, {
+        method: "DELETE"
+      });
+      if (res.ok) {
+        setIntents(prev => prev.filter(intent => intent.id !== id));
+      }
+    } catch (err) {
+      console.error("Failed to delete intent:", err);
+    }
+  };
 
   return (
     <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 shadow-2xl relative overflow-hidden font-mono text-xs">
@@ -104,7 +117,7 @@ export default function StrategyBoard() {
                       </div>
                     </div>
 
-                    <div className="shrink-0 pt-0.5">
+                    <div className="shrink-0 pt-0.5 flex items-center gap-2">
                       {isExecuted ? (
                         <span className="flex items-center gap-1 text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
@@ -116,6 +129,13 @@ export default function StrategyBoard() {
                           POLLING
                         </span>
                       )}
+                      <button
+                        onClick={() => handleDelete(intent.id)}
+                        className="p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 border border-[#1b1c26] hover:border-red-500/20 rounded transition-all shrink-0"
+                        title="Delete Strategy"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
                     </div>
                   </div>
 
