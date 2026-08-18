@@ -5,7 +5,7 @@ import StrategyForm from "../components/StrategyForm";
 import LiveTerminal from "../components/LiveTerminal";
 import GasEstimator from "../components/GasEstimator";
 import StrategyBoard from "../components/StrategyBoard";
-import { Wallet, ArrowUpRight, BarChart2, Briefcase, FileText, Settings, Shield } from "lucide-react";
+import { Wallet, ArrowUpRight, BarChart2, Briefcase, FileText } from "lucide-react";
 import { API_BASE_URL } from "../utils/config";
 
 interface Toast {
@@ -278,21 +278,7 @@ export default function Home() {
                 <span className="truncate">Documentation</span>
               </button>
 
-              {/* Lower Action Items */}
-              <div className="mt-auto flex flex-col gap-2 pt-6 border-t border-[#16171f]">
-                <div 
-                  className="w-full flex items-center gap-3.5 px-3 py-2 rounded text-[#475569] hover:text-[#94a3b8] cursor-pointer font-mono text-xs border border-transparent" 
-                  title="Security Whitelists active"
-                >
-                  <Shield className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Secure Whitelist</span>
-                </div>
-                
-                <div className="w-full flex items-center gap-3.5 px-3 py-2 rounded text-[#475569] hover:text-[#94a3b8] cursor-pointer font-mono text-xs border border-transparent">
-                  <Settings className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Settings</span>
-                </div>
-              </div>
+
             </div>
           </>
         )}
@@ -451,7 +437,7 @@ export default function Home() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="border border-[#1b1c26] p-4 rounded bg-[#0b0c10]/40 space-y-2">
                   <span className="text-[#475569] block text-[10px]">DEFI VAULT ADDRESS</span>
-                  <span className="text-[#a5b4fc] font-bold select-all">0x8a3fd762e847c1b52b822d99d14ea1769b12f671</span>
+                  <span className="text-[#a5b4fc] font-bold select-all break-all">0x8a3fd762e847c1b52b822d99d14ea1769b12f671</span>
                 </div>
                 <div className="border border-[#1b1c26] p-4 rounded bg-[#0b0c10]/40 space-y-2">
                   <span className="text-[#475569] block text-[10px]">VAULT TYPE</span>
@@ -459,11 +445,11 @@ export default function Home() {
                 </div>
                 <div className="border border-[#1b1c26] p-4 rounded bg-[#0b0c10]/40 space-y-2">
                   <span className="text-[#475569] block text-[10px]">SECURED EXECUTOR</span>
-                  <span className="text-slate-300 font-bold select-all">0x98150fC7A921d7b3B72C68A6E3B95B1626A3B91f</span>
+                  <span className="text-slate-300 font-bold select-all break-all">0x98150fC7A921d7b3B72C68A6E3B95B1626A3B91f</span>
                 </div>
                 <div className="border border-[#1b1c26] p-4 rounded bg-[#0b0c10]/40 space-y-2">
                   <span className="text-[#475569] block text-[10px]">ROUTER TARGET</span>
-                  <span className="text-slate-300 font-bold select-all">0xC4386927d921B72C68A6E3B95B1626a3b91fa81d</span>
+                  <span className="text-slate-300 font-bold select-all break-all">0xC4386927d921B72C68A6E3B95B1626a3b91fa81d</span>
                 </div>
               </div>
             </div>
