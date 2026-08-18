@@ -22,7 +22,6 @@ export default function Home() {
   
   // Wallet Balance Tracker (starts at 100.00 OKB, decreases as user deposits to Vault strategies)
   const [okbBalance, setOkbBalance] = useState("100.00");
-  const [usdtBalance] = useState("2500.00");
 
   // Navigation Workspace Tabs
   const [activeTab, setActiveTab] = useState<"terminal" | "vaults" | "docs">("terminal");
@@ -33,13 +32,6 @@ export default function Home() {
       setIsSidebarOpen(true);
     }
   }, []);
-
-  const handleTabChange = (tab: "terminal" | "vaults" | "docs") => {
-    setActiveTab(tab);
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setIsSidebarOpen(false);
-    }
-  };
 
   // Custom toast state
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -195,26 +187,16 @@ export default function Home() {
         ))}
       </div>
 
-      {/* Backdrop for Mobile Sidebar Drawer */}
-      {isSidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-        />
-      )}
-
-      {/* Collapsible Left Side Navigation Pane (reaches the top of screen) */}
+      {/* Collapsible Left Side Navigation Pane (desktop only) */}
       <aside 
-        className={`fixed inset-y-0 left-0 z-50 md:static flex flex-col transition-all duration-300 ease-in-out overflow-x-hidden overflow-y-auto shrink-0 border-r border-[#16171f] bg-[#07080c] ${
-          isSidebarOpen 
-            ? "w-60 translate-x-0" 
-            : "w-0 border-r-0 -translate-x-full md:translate-x-0"
+        className={`border-r border-[#16171f] bg-[#07080c] hidden md:flex flex-col transition-all duration-300 ease-in-out overflow-x-hidden overflow-y-auto shrink-0 ${
+          isSidebarOpen ? "w-60" : "w-0 border-r-0"
         }`}
       >
         {isSidebarOpen && (
           <>
-            {/* Sidebar Brand Header (aligned with main header height and borders) */}
-            <div className="h-14 border-b border-[#16171f] flex items-center justify-between px-6 shrink-0">
+            {/* Sidebar Brand Header */}
+            <div className="h-14 border-b border-[#16171f] flex items-center px-6 shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-6 h-6 bg-black border border-[#d4ff00]/30 rounded overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(212,255,0,0.1)]">
                   <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
@@ -224,16 +206,6 @@ export default function Home() {
                   <div className="text-[8px] text-[#64748b] font-bold uppercase tracking-wider mt-0.5 leading-none">Protocol</div>
                 </div>
               </div>
-              {/* Mobile close button */}
-              <button 
-                onClick={() => setIsSidebarOpen(false)}
-                className="md:hidden p-1 rounded border border-[#222433] bg-[#0d0e14] text-slate-400 hover:text-white transition-colors"
-                title="Close Menu"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
             </div>
 
             {/* Sidebar Navigation Items */}
@@ -243,7 +215,7 @@ export default function Home() {
               </div>
 
               <button 
-                onClick={() => handleTabChange("terminal")}
+                onClick={() => setActiveTab("terminal")}
                 className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded transition-all font-mono text-xs ${
                   activeTab === "terminal" 
                     ? "bg-[#0e1017] text-[#d4ff00] font-bold border border-[#d4ff00]/20" 
@@ -255,7 +227,7 @@ export default function Home() {
               </button>
 
               <button 
-                onClick={() => handleTabChange("vaults")}
+                onClick={() => setActiveTab("vaults")}
                 className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded transition-all font-mono text-xs ${
                   activeTab === "vaults" 
                     ? "bg-[#0e1017] text-[#d4ff00] font-bold border border-[#d4ff00]/20" 
@@ -267,7 +239,7 @@ export default function Home() {
               </button>
 
               <button 
-                onClick={() => handleTabChange("docs")}
+                onClick={() => setActiveTab("docs")}
                 className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded transition-all font-mono text-xs ${
                   activeTab === "docs" 
                     ? "bg-[#0e1017] text-[#d4ff00] font-bold border border-[#d4ff00]/20" 
@@ -277,8 +249,6 @@ export default function Home() {
                 <FileText className="w-4 h-4 shrink-0" />
                 <span className="truncate">Documentation</span>
               </button>
-
-
             </div>
           </>
         )}
@@ -293,7 +263,7 @@ export default function Home() {
               {/* Sidebar layout toggle button inside header */}
               <button 
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                className="p-1.5 rounded border border-[#222433] bg-[#0d0e14] hover:bg-[#161824] text-slate-400 hover:text-white transition-all duration-200 shrink-0"
+                className="hidden md:block p-1.5 rounded border border-[#222433] bg-[#0d0e14] hover:bg-[#161824] text-slate-400 hover:text-white transition-all duration-200 shrink-0"
                 title={isSidebarOpen ? "Collapse Sidebar" : "Expand Sidebar"}
               >
                 <svg 
@@ -315,8 +285,8 @@ export default function Home() {
                 <div className="w-6 h-6 bg-black border border-[#d4ff00]/30 rounded overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(212,255,0,0.1)]">
                   <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
                 </div>
-                <span className="text-xs font-bold tracking-widest text-white font-mono uppercase hidden sm:block">
-                  INTENTX <span className="text-[#64748b]">PROTOCOL</span>
+                <span className="text-xs font-bold tracking-widest text-white font-mono uppercase">
+                  INTENTX <span className="text-[#64748b] hidden sm:inline">PROTOCOL</span>
                 </span>
               </div>
             </div>
@@ -343,49 +313,74 @@ export default function Home() {
               </div>
             </div>
  
-            <div className="flex items-center gap-2 sm:gap-4">
-              {/* Real-time Connected Balance Displays */}
-              {walletAddress && (
-                <div className="hidden sm:flex items-center gap-3 bg-[#0d0e14] border border-[#1b1c26] px-3 py-1.5 rounded font-mono text-xs text-[#94a3b8]">
-                  <div className="flex items-center gap-1.5 border-r border-[#1b1c26] pr-3">
-                    <span className="text-[10px] text-[#475569]">OKB:</span>
-                    <span className="text-white font-bold">{okbBalance}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] text-[#475569]">USDT:</span>
-                    <span className="text-white font-bold">{usdtBalance}</span>
-                  </div>
-                </div>
-              )}
- 
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#0e1017] text-[#94a3b8] rounded text-[11px] font-mono border border-[#1b1c26]">
+            <div className="flex items-center gap-1.5 sm:gap-3">
+              <div className="flex items-center gap-1.5 px-2 py-1.5 sm:px-2.5 bg-[#0e1017] text-[#94a3b8] rounded-full text-[10px] sm:text-[11px] font-mono border border-[#1b1c26] shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#d4ff00]"></span>
                 <span className="hidden sm:inline">X_LAYER_TESTNET</span>
-                <span className="inline sm:hidden text-[10px]">X Layer</span>
+                <span className="inline sm:hidden text-[9px]">X Layer</span>
               </div>
  
-              {/* Injected Wallet Trigger */}
+              {/* Injected Wallet Trigger with unified balance display */}
               {walletAddress ? (
-                <button 
-                  onClick={disconnectWallet}
-                  className="flex items-center gap-1.5 sm:gap-2 bg-[#0e1017] hover:bg-[#161824] border border-[#222433] text-[10px] sm:text-xs font-semibold text-slate-300 hover:text-white px-2 py-1.5 sm:px-4 rounded transition-all active:scale-[0.98] font-mono"
-                >
-                  <Wallet className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#d4ff00]" />
-                  <span>{walletAddress.substring(0, 4)}...{walletAddress.substring(walletAddress.length - 4)}</span>
-                </button>
+                <div className="flex items-center bg-[#0d0e14] border border-[#1b1c26] rounded-full overflow-hidden font-mono text-[10px] sm:text-xs shadow-[0_0_12px_rgba(0,0,0,0.2)] shrink-0">
+                  <span className="px-2 sm:px-2.5 py-1.5 text-slate-300 font-semibold border-r border-[#1b1c26] select-none bg-[#0a0b0f]">
+                    {okbBalance} OKB
+                  </span>
+                  <button 
+                    onClick={disconnectWallet}
+                    className="px-2 sm:px-2.5 py-1.5 bg-[#12131c] hover:bg-[#161826] text-[#d4ff00] font-bold flex items-center gap-1 transition-all"
+                    title="Disconnect Wallet"
+                  >
+                    <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#d4ff00] animate-pulse"></span>
+                    <span>{walletAddress.substring(0, 4)}...{walletAddress.substring(walletAddress.length - 4)}</span>
+                  </button>
+                </div>
               ) : (
                 <button 
                   onClick={connectWallet}
-                  className="flex items-center gap-1.5 bg-[#d4ff00] hover:bg-[#bce600] text-[10px] sm:text-xs font-bold text-black px-2.5 py-1.5 sm:px-4 rounded transition-all active:scale-[0.98] font-mono"
+                  className="flex items-center gap-1.5 bg-[#d4ff00] hover:bg-[#bce600] text-[10px] sm:text-xs font-bold text-black px-3.5 py-1.5 rounded-full transition-all active:scale-[0.98] font-mono shadow-[0_0_12px_rgba(212,255,0,0.15)] shrink-0"
                 >
-                  <Wallet className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-black" />
-                  <span className="hidden sm:inline">CONNECT_WALLET</span>
-                  <span className="inline sm:hidden">CONNECT</span>
+                  <Wallet className="w-3 h-3 text-black shrink-0" />
+                  <span>CONNECT</span>
                 </button>
               )}
             </div>
           </div>
         </header>
+ 
+        {/* Mobile Navigation Tab Bar (only visible on mobile, below header) */}
+        <div className="flex md:hidden border-b border-[#16171f] bg-[#07080c] p-2 gap-2 shrink-0">
+          <button 
+            onClick={() => setActiveTab("terminal")}
+            className={`flex-1 py-1.5 text-center text-[10px] sm:text-xs font-mono font-bold rounded transition-all ${
+              activeTab === "terminal" 
+                ? "bg-[#0e1017] text-[#d4ff00] border border-[#d4ff00]/20" 
+                : "text-[#64748b]"
+            }`}
+          >
+            Dashboard
+          </button>
+          <button 
+            onClick={() => setActiveTab("vaults")}
+            className={`flex-1 py-1.5 text-center text-[10px] sm:text-xs font-mono font-bold rounded transition-all ${
+              activeTab === "vaults" 
+                ? "bg-[#0e1017] text-[#d4ff00] border border-[#d4ff00]/20" 
+                : "text-[#64748b]"
+            }`}
+          >
+            Registry
+          </button>
+          <button 
+            onClick={() => setActiveTab("docs")}
+            className={`flex-1 py-1.5 text-center text-[10px] sm:text-xs font-mono font-bold rounded transition-all ${
+              activeTab === "docs" 
+                ? "bg-[#0e1017] text-[#d4ff00] border border-[#d4ff00]/20" 
+                : "text-[#64748b]"
+            }`}
+          >
+            Docs
+          </button>
+        </div>
 
         {/* Content Pane */}
         <div className="flex-1 p-6 lg:p-8 flex flex-col gap-6 overflow-y-auto max-w-7xl mx-auto w-full">
