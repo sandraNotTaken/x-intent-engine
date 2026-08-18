@@ -19,6 +19,7 @@ interface IntentItem {
 export default function StrategyBoard() {
   const [intents, setIntents] = useState<IntentItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchIntents = async () => {
@@ -129,13 +130,41 @@ export default function StrategyBoard() {
                           POLLING
                         </span>
                       )}
-                      <button
-                        onClick={() => handleDelete(intent.id)}
-                        className="p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 border border-[#1b1c26] hover:border-red-500/20 rounded transition-all shrink-0"
-                        title="Delete Strategy"
-                      >
-                        <Trash2 className="w-3 h-3" />
-                      </button>
+                      {deleteConfirmId === intent.id ? (
+                        <div className="flex items-center gap-1 shrink-0 select-none">
+                          <button
+                            onClick={() => {
+                              handleDelete(intent.id);
+                              setDeleteConfirmId(null);
+                            }}
+                            className="px-2 py-1 text-[8px] bg-red-950/40 text-red-400 border border-red-500/30 hover:bg-red-500 hover:text-white rounded font-bold uppercase transition-all"
+                            title="Confirm Delete"
+                          >
+                            Confirm
+                          </button>
+                          <button
+                            onClick={() => setDeleteConfirmId(null)}
+                            className="px-1.5 py-1 text-[8px] bg-[#0c0d13] text-slate-400 border border-[#1b1c26] hover:text-white rounded font-bold uppercase transition-all"
+                            title="Cancel"
+                          >
+                            Esc
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => {
+                            setDeleteConfirmId(intent.id);
+                            // Automatically reset confirmation state after 4 seconds
+                            setTimeout(() => {
+                              setDeleteConfirmId(prev => prev === intent.id ? null : prev);
+                            }, 4000);
+                          }}
+                          className="p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 border border-[#1b1c26] hover:border-red-500/20 rounded transition-all shrink-0"
+                          title="Delete Strategy"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      )}
                     </div>
                   </div>
 
