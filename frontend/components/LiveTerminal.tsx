@@ -12,10 +12,12 @@ interface LogEntry {
 
 export default function LiveTerminal() {
   const [logs, setLogs] = useState<LogEntry[]>([]);
-  const terminalEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
+    }
   }, [logs]);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export default function LiveTerminal() {
   return (
     <div className="flex flex-col h-[280px] overflow-hidden relative font-mono text-[11px] leading-relaxed">
       {/* Terminal Output */}
-      <div className="flex-1 overflow-y-auto pr-2 space-y-2.5">
+      <div ref={scrollContainerRef} className="flex-1 overflow-y-auto pr-2 space-y-2.5">
         {logs.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-[#475569] gap-2 select-none">
             <RefreshCw className="w-5 h-5 animate-spin text-slate-700" />
@@ -73,7 +75,6 @@ export default function LiveTerminal() {
             </div>
           ))
         )}
-        <div ref={terminalEndRef} />
       </div>
     </div>
   );
