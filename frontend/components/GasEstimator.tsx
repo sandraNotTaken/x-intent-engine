@@ -23,7 +23,13 @@ export default function GasEstimator() {
           setMetrics(data);
         }
       } catch (err) {
-        console.error("Failed to fetch gas metrics:", err);
+        console.error("Failed to fetch gas metrics, using mock fallback:", err);
+        setMetrics({
+          instant: 5.2,
+          fast: 4.5,
+          standard: 3.8,
+          status: "Optimal"
+        });
       }
     };
 

@@ -36,6 +36,18 @@ export default function LiveTerminal() {
     eventSource.onerror = (error) => {
       console.warn("SSE connection error, closing EventSource:", error);
       eventSource.close();
+      setLogs([
+        { 
+          timestamp: new Date().toLocaleTimeString("en-GB", { hour12: false }), 
+          message: "Engine connection offline. Initializing simulation mode...", 
+          type: "warn" 
+        },
+        { 
+          timestamp: new Date().toLocaleTimeString("en-GB", { hour12: false }), 
+          message: "Awaiting strategy registration details...", 
+          type: "system" 
+        },
+      ]);
     };
 
     return () => {
