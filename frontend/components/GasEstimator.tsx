@@ -60,7 +60,7 @@ export default function GasEstimator() {
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-[#030304] border border-[#1b1c26] p-3 rounded flex items-center gap-3">
           <div className="w-7 h-7 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center shrink-0">
             <Compass className="w-3.5 h-3.5 text-[#d4ff00]" />

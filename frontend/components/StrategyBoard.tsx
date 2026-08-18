@@ -164,7 +164,7 @@ export default function StrategyBoard() {
                         rel="noreferrer"
                         className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 transition-colors"
                       >
-                        {intent.txHash.substring(0, 16)}...{intent.txHash.substring(intent.txHash.length - 12)}
+                        {intent.txHash.substring(0, 6)}...{intent.txHash.substring(intent.txHash.length - 4)}
                         <ExternalLink className="w-2.5 h-2.5 text-emerald-400" />
                       </a>
                     </div>
