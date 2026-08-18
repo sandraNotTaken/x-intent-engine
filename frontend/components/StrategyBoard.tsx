@@ -18,6 +18,7 @@ interface IntentItem {
 
 export default function StrategyBoard() {
   const [intents, setIntents] = useState<IntentItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchIntents = async () => {
@@ -29,6 +30,8 @@ export default function StrategyBoard() {
         }
       } catch (err) {
         console.error("Failed to fetch intents:", err);
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -45,12 +48,39 @@ export default function StrategyBoard() {
           Active Strategies Board
         </h3>
         <span className="text-[9px] bg-[#11131c] text-[#d4ff00] px-2 py-0.5 rounded border border-[#222433] font-mono font-bold">
-          {intents.length} STRATEGIES
+          {isLoading ? "..." : intents.length} STRATEGIES
         </span>
       </div>
 
       <div className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
-        {intents.length === 0 ? (
+        {isLoading ? (
+          <div className="space-y-4 divide-y divide-[#16171f]">
+            {[1, 2].map((i) => (
+              <div key={i} className="p-4 space-y-4 animate-pulse">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-2 flex-1">
+                    <div className="h-3 bg-slate-800 rounded w-3/4" />
+                    <div className="flex gap-4">
+                      <div className="h-2.5 bg-slate-800 rounded w-16" />
+                      <div className="h-2.5 bg-slate-800 rounded w-24" />
+                    </div>
+                  </div>
+                  <div className="w-16 h-4 bg-[#11131c] border border-[#222433] rounded shrink-0" />
+                </div>
+                
+                <div className="relative flex justify-between max-w-sm mx-auto px-4 pt-1">
+                  <div className="absolute top-[8px] left-[10%] right-[10%] h-[1px] bg-[#16171f] z-0" />
+                  {[1, 2, 3, 4].map((step) => (
+                    <div key={step} className="flex flex-col items-center z-10 relative">
+                      <div className="w-4 h-4 rounded-full bg-slate-800" />
+                      <div className="h-2 bg-slate-800 rounded w-8 mt-1.5" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : intents.length === 0 ? (
           <div className="text-center py-8 text-slate-500 font-mono text-[11px] border border-dashed border-[#1b1c26] rounded flex flex-col items-center justify-center gap-2 select-none">
             <ShieldAlert className="w-5 h-5 text-slate-700 animate-pulse" />
             <span>No strategies registered. Deploy one to begin monitoring!</span>

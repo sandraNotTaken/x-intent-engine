@@ -34,8 +34,28 @@ export default function GasEstimator() {
 
   if (!metrics) {
     return (
-      <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 animate-pulse flex items-center justify-center text-slate-500 font-mono text-xs">
-        Connecting to gas oracle...
+      <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 shadow-2xl relative overflow-hidden font-mono text-xs">
+        <div className="flex items-center justify-between border-b border-[#16171f] pb-3 mb-4">
+          <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5 font-mono">
+            <Gauge className="w-3.5 h-3.5 text-[#d4ff00]" />
+            Gas Fee Oracle
+          </h3>
+          <span className="w-32 h-4 bg-[#11131c] border border-[#222433] rounded animate-pulse"></span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="bg-[#030304] border border-[#1b1c26] p-3 rounded flex items-center gap-3 animate-pulse">
+              <div className="w-7 h-7 bg-[#0e1017] border border-[#222433] rounded flex items-center justify-center shrink-0">
+                <div className="w-3.5 h-3.5 bg-slate-800 rounded" />
+              </div>
+              <div className="space-y-1.5 flex-1">
+                <div className="h-2 bg-slate-800 rounded w-12" />
+                <div className="h-3 bg-slate-700 rounded w-16" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

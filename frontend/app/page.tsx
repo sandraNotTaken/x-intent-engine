@@ -26,6 +26,7 @@ export default function Home() {
   // Navigation Workspace Tabs
   const [activeTab, setActiveTab] = useState<"terminal" | "vaults" | "docs">("terminal");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isWalletModalOpen, setIsWalletModalOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth >= 768) {
@@ -182,7 +183,15 @@ export default function Home() {
             }`}
           >
             <span>{toast.message}</span>
-            <span className="w-1 h-1 rounded-full bg-current ml-4 shrink-0" />
+            <button 
+              onClick={() => setToasts((prev) => prev.filter((t) => t.id !== toast.id))}
+              className="ml-4 text-slate-500 hover:text-white shrink-0 hover:bg-slate-800/20 p-0.5 rounded transition-colors"
+              title="Close notification"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
           </div>
         ))}
       </div>
@@ -327,9 +336,9 @@ export default function Home() {
                     {okbBalance} OKB
                   </span>
                   <button 
-                    onClick={disconnectWallet}
+                    onClick={() => setIsWalletModalOpen(true)}
                     className="px-2 sm:px-2.5 py-1.5 bg-[#12131c] hover:bg-[#161826] text-[#d4ff00] font-bold flex items-center gap-1 transition-all"
-                    title="Disconnect Wallet"
+                    title="View Wallet Details"
                   >
                     <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#d4ff00] animate-pulse"></span>
                     <span>{walletAddress.substring(0, 4)}...{walletAddress.substring(walletAddress.length - 4)}</span>
@@ -462,12 +471,85 @@ export default function Home() {
               <ul className="list-disc pl-5 space-y-1 text-[#94a3b8]">
                 <li>Executor restrictions prevent private key leaks from transferring assets out of the vault.</li>
                 <li>Dynamic slippage limits are calculated on-chain/off-chain to block MEV sandwich attacks.</li>
-                <li>Only whitelisted tokens are approved for router swaps.</li>
+                  <li>Only whitelisted tokens are approved for router swaps.</li>
               </ul>
             </div>
           )}
         </div>
-      </div>
+        </div>
+
+      {/* Web3 Wallet Profile Details Modal */}
+      {isWalletModalOpen && walletAddress && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setIsWalletModalOpen(false)}
+          />
+          
+          {/* Modal Box */}
+          <div className="bg-[#0b0c10] border border-[#1b1c26] rounded-xl w-full max-w-sm p-6 relative z-10 shadow-[0_0_50px_rgba(0,0,0,0.8)] font-mono">
+            {/* Close / Cancel Button */}
+            <button 
+              onClick={() => setIsWalletModalOpen(false)}
+              className="absolute top-4 right-4 p-1 text-slate-500 hover:text-white rounded border border-[#222433] bg-[#0d0e14] hover:bg-[#161824] transition-all"
+              title="Close"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            {/* Title */}
+            <h3 className="text-xs font-logo tracking-widest text-[#64748b] uppercase mb-4 select-none">
+              Wallet Account
+            </h3>
+
+            {/* Account Detail Box */}
+            <div className="bg-[#07080c] border border-[#16171f] p-4 rounded-lg space-y-3 mb-6">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-[#475569] uppercase font-bold">Status</span>
+                <span className="flex items-center gap-1.5 text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Connected
+                </span>
+              </div>
+
+              <div className="space-y-1">
+                 <span className="text-[9px] text-[#475569] uppercase font-bold block">Address</span>
+                 <div className="flex items-center justify-between bg-[#0b0c10] border border-[#1b1c26] px-3 py-2 rounded text-[11px] text-white">
+                   <span className="truncate select-all mr-2 font-bold">{walletAddress}</span>
+                   <button 
+                     onClick={() => {
+                       navigator.clipboard.writeText(walletAddress);
+                       addToast("Address copied to clipboard", "success");
+                     }}
+                     className="text-[9px] text-[#d4ff00] hover:text-[#bce600] uppercase font-black tracking-wider shrink-0 transition-colors"
+                   >
+                     Copy
+                   </button>
+                 </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-[#16171f] pt-3 text-[11px]">
+                <span className="text-[#475569] font-bold">OKB Balance</span>
+                <span className="text-white font-bold">{okbBalance} OKB</span>
+              </div>
+            </div>
+
+            {/* Disconnect CTA */}
+            <button 
+              onClick={() => {
+                disconnectWallet();
+                setIsWalletModalOpen(false);
+              }}
+              className="w-full bg-red-950/20 hover:bg-red-950/40 border border-red-500/30 hover:border-red-500/50 text-red-400 hover:text-red-300 font-bold py-2.5 px-4 rounded-lg transition-all text-xs text-center uppercase tracking-wider"
+            >
+              Disconnect Wallet
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
