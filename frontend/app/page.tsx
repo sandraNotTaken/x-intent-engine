@@ -205,14 +205,18 @@ export default function Home() {
         {isSidebarOpen && (
           <>
             {/* Sidebar Brand Header */}
-            <div className="h-14 border-b border-[#16171f] flex items-center px-6 shrink-0">
+            <div className="h-14 border-b border-[#16171f] flex items-center px-6 shrink-0 select-none">
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 bg-black border border-[#d4ff00]/30 rounded overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(212,255,0,0.1)]">
-                  <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
+                <div className="w-6 h-6 bg-[#030304] border border-[#1b1c26] rounded flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,255,0,0.05)] p-1">
+                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
+                    <path d="M5 19L19 5" stroke="#d4ff00" />
+                    <path d="M5 5L9 9" stroke="#ffffff" />
+                    <path d="M15 15L19 19" stroke="#ffffff" />
+                  </svg>
                 </div>
                 <div>
-                  <div className="text-xs font-logo tracking-[0.2em] text-white uppercase leading-none select-none">Intent<span className="text-[#d4ff00]">X</span></div>
-                  <div className="text-[7px] text-[#64748b] font-bold uppercase tracking-[0.15em] mt-1 leading-none font-sans select-none">Protocol</div>
+                  <div className="text-sm font-sans font-bold tracking-tight text-white leading-none">intent<span className="text-[#d4ff00]">x</span></div>
+                  <div className="text-[8px] text-[#64748b] font-semibold uppercase tracking-widest mt-0.5 leading-none font-sans">Protocol</div>
                 </div>
               </div>
             </div>
@@ -290,12 +294,19 @@ export default function Home() {
                 </svg>
               </button>
  
-              <div className={`flex items-center gap-2 ${isSidebarOpen ? "md:hidden" : ""}`}>
-                <div className="w-6 h-6 bg-black border border-[#d4ff00]/30 rounded overflow-hidden flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(212,255,0,0.1)]">
-                  <img src="/logo.jpg" alt="IntentX Logo" className="w-full h-full object-cover brightness-105 contrast-105" />
+              <div className={`flex items-center gap-2.5 select-none ${isSidebarOpen ? "md:hidden" : ""}`}>
+                <div className="w-6 h-6 bg-[#030304] border border-[#1b1c26] rounded flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,255,0,0.05)] p-1">
+                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
+                    <path d="M5 19L19 5" stroke="#d4ff00" />
+                    <path d="M5 5L9 9" stroke="#ffffff" />
+                    <path d="M15 15L19 19" stroke="#ffffff" />
+                  </svg>
                 </div>
-                <span className="text-xs font-logo tracking-[0.25em] text-white uppercase select-none">
-                  INTENT<span className="text-[#d4ff00]">X</span> <span className="text-[#64748b] font-sans font-bold tracking-widest text-[9px] ml-1.5 hidden sm:inline">PROTOCOL</span>
+                <span className="text-sm font-sans font-bold tracking-tight text-white leading-none">
+                  intent<span className="text-[#d4ff00]">x</span>
+                  <span className="text-[#475569] font-medium text-[9px] tracking-widest ml-1.5 uppercase font-sans hidden sm:inline border-l border-[#1b1c26] pl-1.5">
+                    Protocol
+                  </span>
                 </span>
               </div>
             </div>
