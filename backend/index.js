@@ -206,7 +206,14 @@ async function pollAndExecute() {
         addLog("Strategy condition not satisfied. Keeping in monitoring list.", "info");
       }
     } catch (error) {
-      addLog(`Error evaluating strategy: ${error.message}`, "warn");
+      console.error(`[Error] Evaluation failed for strategy "${intent.userPolicy}":`, error);
+      let userFriendlyMessage = "Strategy evaluation failed. Retrying...";
+      if (error.message && (error.message.includes("not found") || error.message.includes("no longer available"))) {
+        userFriendlyMessage = "AI Engine configuration update required. Please verify server settings.";
+      } else if (error.message && error.message.includes("API_KEY")) {
+        userFriendlyMessage = "AI Engine authentication error. Retrying with backup models...";
+      }
+      addLog(userFriendlyMessage, "warn");
     }
   }
 }
