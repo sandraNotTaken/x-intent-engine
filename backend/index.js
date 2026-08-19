@@ -51,7 +51,7 @@ app.get("/", (req, res) => {
   res.json({
     name: "IntentX Protocol API Backend",
     version: "1.0.0",
-    description: "Autonomous AI Intent Execution Protocol on X Layer",
+    description: "Autonomous Intent Execution Protocol on X Layer",
     status: "active",
     endpoints: {
       health: "/health",
@@ -178,7 +178,7 @@ async function pollAndExecute() {
     const intent = activeIntents[i];
     if (intent.status !== "monitoring") continue;
 
-    addLog(`Evaluating user strategy via Gemini 1.5 Flash...`, "system");
+    addLog("Evaluating user strategy conditions...", "system");
     addLog(`Strategy policy: "${intent.userPolicy}"`, "system");
 
     try {
@@ -209,9 +209,9 @@ async function pollAndExecute() {
       console.error(`[Error] Evaluation failed for strategy "${intent.userPolicy}":`, error);
       let userFriendlyMessage = "Strategy evaluation failed. Retrying...";
       if (error.message && (error.message.includes("not found") || error.message.includes("no longer available"))) {
-        userFriendlyMessage = "AI Engine configuration update required. Please verify server settings.";
+        userFriendlyMessage = "Execution Engine configuration update required. Please verify server settings.";
       } else if (error.message && error.message.includes("API_KEY")) {
-        userFriendlyMessage = "AI Engine authentication error. Retrying with backup models...";
+        userFriendlyMessage = "Execution Engine authentication error. Retrying with backup engines...";
       }
       addLog(userFriendlyMessage, "warn");
     }

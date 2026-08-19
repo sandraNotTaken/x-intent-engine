@@ -22,7 +22,7 @@ const syncopate = Syncopate({
 
 export const metadata: Metadata = {
   title: "IntentX Protocol",
-  description: "Autonomous AI Intent Execution Protocol on X Layer",
+  description: "Autonomous Intent Execution Protocol on X Layer",
 };
 
 export default function RootLayout({
