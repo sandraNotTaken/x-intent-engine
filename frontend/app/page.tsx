@@ -54,12 +54,23 @@ export default function Home() {
   useEffect(() => {
     const checkConnection = async () => {
       if (typeof window !== "undefined") {
+        const savedAddress = localStorage.getItem("connected_wallet_address");
+        if (savedAddress) {
+          setWalletAddress(savedAddress);
+        }
+
+        const savedBalance = localStorage.getItem("okbBalance");
+        if (savedBalance) {
+          setOkbBalance(savedBalance);
+        }
+
         const ethereum = (window as unknown as { ethereum?: { request: (args: { method: string }) => Promise<string[]> } }).ethereum;
         if (ethereum) {
           try {
             const accounts = await ethereum.request({ method: "eth_accounts" });
             if (accounts.length > 0) {
               setWalletAddress(accounts[0]);
+              localStorage.setItem("connected_wallet_address", accounts[0]);
             }
           } catch (error) {
             console.error("Error checking wallet connection:", error);
@@ -99,7 +110,9 @@ export default function Home() {
 
           // Update OKB balance based on deposits
           const totalDeposited = data.reduce((sum, item) => sum + parseFloat(item.amountIn || "0"), 0);
-          setOkbBalance((100.00 - totalDeposited).toFixed(2));
+          const newBalance = (100.00 - totalDeposited).toFixed(2);
+          setOkbBalance(newBalance);
+          localStorage.setItem("okbBalance", newBalance);
 
           // Detect new executions
           const currentlyExecuted = data.filter((i) => i.status === "executed").map((i) => i.id);
@@ -153,6 +166,7 @@ export default function Home() {
           });
           if (accounts.length > 0) {
             setWalletAddress(accounts[0]);
+            localStorage.setItem("connected_wallet_address", accounts[0]);
           }
         } catch (error) {
           console.error("Error connecting wallet:", error);
@@ -165,6 +179,9 @@ export default function Home() {
 
   const disconnectWallet = () => {
     setWalletAddress(null);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("connected_wallet_address");
+    }
   };
 
   return (

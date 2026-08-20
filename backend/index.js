@@ -10,8 +10,41 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-const activeIntents = [];
-const intentsStore = []; // Persistent memory for UI list
+const fs = require("fs");
+const path = require("path");
+
+const DB_FILE = path.join(__dirname, "db_intents.json");
+
+let activeIntents = [];
+let intentsStore = [];
+
+function loadDatabase() {
+  try {
+    if (fs.existsSync(DB_FILE)) {
+      const raw = fs.readFileSync(DB_FILE, "utf8");
+      const parsed = JSON.parse(raw);
+      activeIntents = parsed.activeIntents || [];
+      intentsStore = parsed.intentsStore || [];
+      console.log(`[DB] Database loaded. Active: ${activeIntents.length}, Total: ${intentsStore.length}`);
+    } else {
+      saveDatabase();
+    }
+  } catch (err) {
+    console.error("Error loading database:", err);
+  }
+}
+
+function saveDatabase() {
+  try {
+    const data = { activeIntents, intentsStore };
+    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), "utf8");
+  } catch (err) {
+    console.error("Error saving database:", err);
+  }
+}
+
+loadDatabase();
+
 const sseClients = [];
 
 // Simulated real-time X Layer Gas station statistics
@@ -125,6 +158,7 @@ app.post("/api/intents", (req, res) => {
 
   activeIntents.push(newIntent);
   intentsStore.push(newIntent);
+  saveDatabase();
   
   addLog(`New strategy deployed: "${userPolicy}"`, "system");
   addLog(`Vault Address: ${vaultAddress}, Deposited Amount: ${amountIn} OKB`, "info");
@@ -145,6 +179,7 @@ app.delete("/api/intents/:id", (req, res) => {
   if (storeIndex !== -1) {
     intentsStore.splice(storeIndex, 1);
   }
+  saveDatabase();
   
   addLog(`Strategy ${id} has been cancelled and deleted.`, "info");
   res.json({ success: true });
@@ -202,6 +237,7 @@ async function pollAndExecute() {
         intent.txHash = receipt.hash;
         
         activeIntents.splice(i, 1); // remove from active monitoring queue
+        saveDatabase();
       } else {
         addLog("Strategy condition not satisfied. Keeping in monitoring list.", "info");
       }

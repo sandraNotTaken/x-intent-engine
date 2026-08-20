@@ -22,12 +22,21 @@ export default function StrategyBoard() {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("intent_strategies");
+      if (saved) {
+        setIntents(JSON.parse(saved));
+        setIsLoading(false);
+      }
+    }
+
     const fetchIntents = async () => {
       try {
         const res = await fetch(`${API_BASE_URL}/api/intents`);
         if (res.ok) {
           const data = await res.json();
           setIntents(data);
+          localStorage.setItem("intent_strategies", JSON.stringify(data));
         }
       } catch (err) {
         console.error("Failed to fetch intents:", err);
