@@ -225,10 +225,10 @@ export default function Home() {
             <div className="h-14 border-b border-[#16171f] flex items-center px-6 shrink-0 select-none">
               <div className="flex items-center gap-2.5">
                 <div className="w-6 h-6 bg-[#030304] border border-[#1b1c26] rounded flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,255,0,0.05)] p-1">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
-                    <path d="M5 19L19 5" stroke="#d4ff00" />
-                    <path d="M5 5L9 9" stroke="#ffffff" />
-                    <path d="M15 15L19 19" stroke="#ffffff" />
+                  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+                    <path d="M6 18V11C6 8.5 8.5 7 11 7C13.5 7 15 9.5 15 11V18" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M11 18L18 8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+                    <circle cx="6" cy="4.5" r="1.8" fill="#d4ff00" />
                   </svg>
                 </div>
                 <div>
@@ -313,10 +313,10 @@ export default function Home() {
  
               <div className={`flex items-center gap-2.5 select-none ${isSidebarOpen ? "md:hidden" : ""}`}>
                 <div className="w-6 h-6 bg-[#030304] border border-[#1b1c26] rounded flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(212,255,0,0.05)] p-1">
-                  <svg viewBox="0 0 24 24" fill="none" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
-                    <path d="M5 19L19 5" stroke="#d4ff00" />
-                    <path d="M5 5L9 9" stroke="#ffffff" />
-                    <path d="M15 15L19 19" stroke="#ffffff" />
+                  <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+                    <path d="M6 18V11C6 8.5 8.5 7 11 7C13.5 7 15 9.5 15 11V18" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M11 18L18 8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+                    <circle cx="6" cy="4.5" r="1.8" fill="#d4ff00" />
                   </svg>
                 </div>
                 <span className="text-sm font-sans font-bold tracking-tight text-white leading-none">
