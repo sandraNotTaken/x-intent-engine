@@ -52,6 +52,7 @@ let currentGasMetrics = {
   instant: 4.8,
   fast: 4.2,
   standard: 3.5,
+  rsi: 38,
   status: "Optimal"
 };
 
@@ -62,6 +63,7 @@ const gasInterval = setInterval(() => {
     instant: parseFloat((base + 0.8).toFixed(1)),
     fast: parseFloat((base + 0.3).toFixed(1)),
     standard: base,
+    rsi: Math.floor(33 + Math.random() * 12),
     status: base > 5 ? "High" : base > 4 ? "Normal" : "Optimal"
   };
 }, 5000);
@@ -137,6 +139,26 @@ app.get("/api/gas-metrics", (req, res) => {
   res.json(currentGasMetrics);
 });
 
+// Demo override route to simulate favorable conditions and trigger immediately
+app.post("/api/gas-metrics/override", async (req, res) => {
+  const { gas, rsi } = req.body;
+  
+  currentGasMetrics = {
+    instant: parseFloat((gas + 0.8).toFixed(1)),
+    fast: parseFloat((gas + 0.3).toFixed(1)),
+    standard: parseFloat(gas.toFixed(1)),
+    rsi: parseInt(rsi),
+    status: "Optimal"
+  };
+  
+  addLog(`[Demo Mode] Override metrics set: Gas = ${gas} gwei, RSI = ${rsi}`, "warn");
+  
+  // Trigger polling loop execution immediately
+  await pollAndExecute();
+  
+  res.json({ success: true, metrics: currentGasMetrics });
+});
+
 // Register New Intent Route
 app.post("/api/intents", (req, res) => {
   const { userPolicy, vaultAddress, tokenIn, tokenOut, amountIn } = req.body;
@@ -198,7 +220,7 @@ async function pollAndExecute() {
   // Use current metrics from gas station
   const currentMetrics = {
     gasPriceGwei: currentGasMetrics.standard,
-    rsi: Math.floor(33 + Math.random() * 12) // Simulated RSI
+    rsi: currentGasMetrics.rsi
   };
 
   addLog(`Fetched metrics: Gas = ${currentMetrics.gasPriceGwei} gwei, RSI = ${currentMetrics.rsi}`, "info");

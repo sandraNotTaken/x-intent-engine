@@ -38,6 +38,22 @@ export default function GasEstimator() {
     return () => clearInterval(interval);
   }, []);
 
+  const triggerDemoOverride = async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/gas-metrics/override`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ gas: 2.5, rsi: 28 })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setMetrics(data.metrics);
+      }
+    } catch (err) {
+      console.error("Failed to trigger demo override:", err);
+    }
+  };
+
   if (!metrics) {
     return (
       <div className="bg-[#07080c] border border-[#16171f] rounded-lg p-5 shadow-2xl relative overflow-hidden font-mono text-xs">
@@ -73,17 +89,27 @@ export default function GasEstimator() {
           <Gauge className="w-3.5 h-3.5 text-[#d4ff00]" />
           Gas Fee Oracle
         </h3>
-        <span
-          className={`text-[9px] px-2 py-0.5 rounded font-bold uppercase border ${
-            metrics.status === "Optimal"
-              ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-              : metrics.status === "Normal"
-              ? "bg-[#d4ff00]/10 text-[#d4ff00] border-[#d4ff00]/20"
-              : "bg-amber-500/10 text-amber-400 border-amber-500/20"
-          }`}
-        >
-          {metrics.status} Execution Status
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={triggerDemoOverride}
+            className="flex items-center gap-1.5 text-[8px] sm:text-[9px] bg-indigo-500/10 hover:bg-indigo-500 text-indigo-400 hover:text-white border border-indigo-500/20 rounded px-2 py-0.5 transition-all active:scale-95 font-bold uppercase"
+            title="Force target conditions (Gas = 2.5, RSI = 28) to trigger strategy execution immediately"
+          >
+            <Zap className="w-2.5 h-2.5" />
+            Trigger Execution
+          </button>
+          <span
+            className={`text-[9px] px-2 py-0.5 rounded font-bold uppercase border ${
+              metrics.status === "Optimal"
+                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                : metrics.status === "Normal"
+                ? "bg-[#d4ff00]/10 text-[#d4ff00] border-[#d4ff00]/20"
+                : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+            }`}
+          >
+            {metrics.status} Execution Status
+          </span>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
