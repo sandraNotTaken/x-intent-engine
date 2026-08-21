@@ -43,7 +43,7 @@ export default function GasEstimator() {
       const res = await fetch(`${API_BASE_URL}/api/gas-metrics/override`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ gas: 2.5, rsi: 28 })
+        body: JSON.stringify({ gas: 2.5, rsi: 28, price: 48.50 })
       });
       if (res.ok) {
         const data = await res.json();

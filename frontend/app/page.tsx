@@ -141,8 +141,8 @@ export default function Home() {
         if (res.ok) {
           const data = await res.json();
           setGasPrice(data.standard.toFixed(1));
-          setOkbPrice((47.05 + Math.random() * 0.3).toFixed(2));
-          setRsi((34 + Math.floor(Math.random() * 8)).toString());
+          if (data.rsi) setRsi(data.rsi.toString());
+          if (data.okbPrice) setOkbPrice(data.okbPrice.toFixed(2));
         }
       } catch {
         // Fallback if backend isn't started yet

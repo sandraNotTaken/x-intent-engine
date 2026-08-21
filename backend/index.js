@@ -53,17 +53,20 @@ let currentGasMetrics = {
   fast: 4.2,
   standard: 3.5,
   rsi: 38,
+  okbPrice: 47.20,
   status: "Optimal"
 };
 
-// Periodic gas updater
+// Periodic gas and price updater
 const gasInterval = setInterval(() => {
   const base = parseFloat((3.0 + Math.random() * 2.5).toFixed(1));
+  const price = parseFloat((46.8 + Math.random() * 0.8).toFixed(2));
   currentGasMetrics = {
     instant: parseFloat((base + 0.8).toFixed(1)),
     fast: parseFloat((base + 0.3).toFixed(1)),
     standard: base,
     rsi: Math.floor(33 + Math.random() * 12),
+    okbPrice: price,
     status: base > 5 ? "High" : base > 4 ? "Normal" : "Optimal"
   };
 }, 5000);
@@ -141,17 +144,18 @@ app.get("/api/gas-metrics", (req, res) => {
 
 // Demo override route to simulate favorable conditions and trigger immediately
 app.post("/api/gas-metrics/override", async (req, res) => {
-  const { gas, rsi } = req.body;
+  const { gas, rsi, price } = req.body;
   
   currentGasMetrics = {
     instant: parseFloat((gas + 0.8).toFixed(1)),
     fast: parseFloat((gas + 0.3).toFixed(1)),
     standard: parseFloat(gas.toFixed(1)),
     rsi: parseInt(rsi),
+    okbPrice: price ? parseFloat(price) : 48.50,
     status: "Optimal"
   };
   
-  addLog(`[Demo Mode] Override metrics set: Gas = ${gas} gwei, RSI = ${rsi}`, "warn");
+  addLog(`[Demo Mode] Override metrics set: Gas = ${gas} gwei, RSI = ${rsi}, Price = ${currentGasMetrics.okbPrice}`, "warn");
   
   // Trigger polling loop execution immediately
   await pollAndExecute();
@@ -220,10 +224,11 @@ async function pollAndExecute() {
   // Use current metrics from gas station
   const currentMetrics = {
     gasPriceGwei: currentGasMetrics.standard,
-    rsi: currentGasMetrics.rsi
+    rsi: currentGasMetrics.rsi,
+    okbPrice: currentGasMetrics.okbPrice
   };
 
-  addLog(`Fetched metrics: Gas = ${currentMetrics.gasPriceGwei} gwei, RSI = ${currentMetrics.rsi}`, "info");
+  addLog(`Fetched metrics: Gas = ${currentMetrics.gasPriceGwei} gwei, RSI = ${currentMetrics.rsi}, OKB Price = $${currentMetrics.okbPrice}`, "info");
 
   if (activeIntents.length === 0) {
     addLog("No active intents in queue.", "info");
