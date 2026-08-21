@@ -109,6 +109,7 @@ export default function StrategyForm() {
               placeholder="Describe your execution strategy in plain English...
 e.g. Swap USDT to OKB when gas is under 5 gwei"
               className="flex-1 min-h-[90px] bg-transparent p-3 text-[#e2e8f0] placeholder-[#475569] focus:outline-none resize-none leading-relaxed"
+              spellCheck="false"
               required
             />
           </div>
