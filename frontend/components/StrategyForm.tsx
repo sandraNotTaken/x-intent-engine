@@ -13,6 +13,7 @@ const STRATEGY_PRESETS = [
 export default function StrategyForm() {
   const [strategy, setStrategy] = useState("");
   const [depositAmount, setDepositAmount] = useState("");
+  const [depositToken, setDepositToken] = useState<"OKB" | "USDT">("OKB");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -29,8 +30,8 @@ export default function StrategyForm() {
         body: JSON.stringify({
           userPolicy: strategy,
           vaultAddress: "0x8a3fd762e847c1b52b822d99d14ea1769b12f671", // Simulated Vault Address
-          tokenIn: "0x1111111111111111111111111111111111111111",      // Simulated USDT
-          tokenOut: "0x2222222222222222222222222222222222222222",     // Simulated OKB
+          tokenIn: depositToken === "USDT" ? "0x1111111111111111111111111111111111111111" : "0x2222222222222222222222222222222222222222",
+          tokenOut: depositToken === "USDT" ? "0x2222222222222222222222222222222222222222" : "0x1111111111111111111111111111111111111111",
           amountIn: depositAmount
         }),
       });
@@ -131,9 +132,14 @@ e.g. Swap USDT to OKB when gas is under 5 gwei"
             <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569]">
               <DollarSign className="w-4 h-4" />
             </div>
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#0f1118] text-[9px] font-black text-[#d4ff00] rounded border border-[#222433]">
-              OKB
-            </div>
+            <select
+              value={depositToken}
+              onChange={(e) => setDepositToken(e.target.value as "OKB" | "USDT")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-[#0f1118] text-[9px] font-black text-[#d4ff00] rounded border border-[#222433] px-2 py-1.5 focus:outline-none cursor-pointer uppercase font-mono"
+            >
+              <option value="OKB">OKB</option>
+              <option value="USDT">USDT</option>
+            </select>
           </div>
         </div>
 
