@@ -22,6 +22,7 @@ export default function Home() {
   
   // Wallet Balance Tracker (starts at 100.00 OKB, decreases as user deposits to Vault strategies)
   const [okbBalance, setOkbBalance] = useState("100.00");
+  const [usdtBalance, setUsdtBalance] = useState("0.00");
 
   // Navigation Workspace Tabs
   const [activeTab, setActiveTab] = useState<"terminal" | "vaults" | "docs">("terminal");
@@ -62,6 +63,11 @@ export default function Home() {
         const savedBalance = localStorage.getItem("okbBalance");
         if (savedBalance) {
           setOkbBalance(savedBalance);
+        }
+
+        const savedUsdt = localStorage.getItem("usdtBalance");
+        if (savedUsdt) {
+          setUsdtBalance(savedUsdt);
         }
 
         const ethereum = (window as unknown as { ethereum?: { request: (args: { method: string }) => Promise<string[]> } }).ethereum;
@@ -113,6 +119,14 @@ export default function Home() {
           const newBalance = (100.00 - totalDeposited).toFixed(2);
           setOkbBalance(newBalance);
           localStorage.setItem("okbBalance", newBalance);
+
+          // Update USDT balance based on executed trades (using mock swap rate $47.20)
+          const totalUsdtGained = data
+            .filter((item) => item.status === "executed")
+            .reduce((sum, item) => sum + parseFloat(item.amountIn || "0") * 47.20, 0);
+          const newUsdtBalance = totalUsdtGained.toFixed(2);
+          setUsdtBalance(newUsdtBalance);
+          localStorage.setItem("usdtBalance", newUsdtBalance);
 
           // Detect new executions
           const currentlyExecuted = data.filter((i) => i.status === "executed").map((i) => i.id);
@@ -562,6 +576,10 @@ export default function Home() {
               <div className="flex items-center justify-between border-t border-[#16171f] pt-3 text-[11px]">
                 <span className="text-[#475569] font-bold">OKB Balance</span>
                 <span className="text-white font-bold">{okbBalance} OKB</span>
+              </div>
+              <div className="flex items-center justify-between border-t border-[#16171f] pt-2.5 text-[11px]">
+                <span className="text-[#475569] font-bold">USDT Balance</span>
+                <span className="text-white font-bold">{usdtBalance} USDT</span>
               </div>
             </div>
 
