@@ -38,9 +38,9 @@ export default function Home() {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const isFirstWalletRender = useRef(true);
   
-  // States to monitor intents updates for toast alerts
-  const [prevIntentsCount, setPrevIntentsCount] = useState<number | null>(null);
-  const [prevExecutedIds, setPrevExecutedIds] = useState<Set<string>>(new Set());
+  // Refs to monitor intents updates for toast alerts without infinite loops
+  const prevIntentsCountRef = useRef<number | null>(null);
+  const prevExecutedIdsRef = useRef<Set<string>>(new Set());
 
   const addToast = (message: string, type: "success" | "info" | "error" = "info") => {
     const id = Date.now().toString();
@@ -103,10 +103,10 @@ export default function Home() {
           const data: { id: string; status: string; amountIn?: string }[] = await res.json();
           
           // Detect new submissions
-          if (prevIntentsCount !== null && data.length > prevIntentsCount) {
+          if (prevIntentsCountRef.current !== null && data.length > prevIntentsCountRef.current) {
             addToast("Strategy registered on-chain", "info");
           }
-          setPrevIntentsCount(data.length);
+          prevIntentsCountRef.current = data.length;
 
           // Update OKB balance based on deposits
           const totalDeposited = data.reduce((sum, item) => sum + parseFloat(item.amountIn || "0"), 0);
@@ -117,11 +117,11 @@ export default function Home() {
           // Detect new executions
           const currentlyExecuted = data.filter((i) => i.status === "executed").map((i) => i.id);
           currentlyExecuted.forEach((id: string) => {
-            if (prevExecutedIds.size > 0 && !prevExecutedIds.has(id)) {
+            if (prevExecutedIdsRef.current.size > 0 && !prevExecutedIdsRef.current.has(id)) {
               addToast("✓ Execution conditions met: swap successfully executed!", "success");
             }
           });
-          setPrevExecutedIds(new Set(data.filter((i) => i.status === "executed").map((i) => i.id)));
+          prevExecutedIdsRef.current = new Set(data.filter((i) => i.status === "executed").map((i) => i.id));
         }
       } catch {
         // Fail silently
@@ -131,7 +131,7 @@ export default function Home() {
     monitorIntents();
     const interval = setInterval(monitorIntents, 3000);
     return () => clearInterval(interval);
-  }, [prevIntentsCount, prevExecutedIds]);
+  }, []);
 
   // Fluctuating metric simulator in header for hackathon presentation feel
   useEffect(() => {
